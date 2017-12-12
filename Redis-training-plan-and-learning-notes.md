@@ -41,6 +41,15 @@ Cons of RDB: certain data loss, fork() often. (AOF can tune rewrite fork frequen
 Pros of AOF: 
 more durable, control fsync policy
 append-only file, no seek, no corruption, could be fixed
+rewrite big AOF in background
+
+Cons of AOF
+bigger than RDB
+slower
+less robust
+
+What should I use
+
 
   
 
