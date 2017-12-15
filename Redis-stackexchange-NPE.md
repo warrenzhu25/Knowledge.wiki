@@ -1,0 +1,10 @@
+Unhandled Exception: System.NullReferenceException: Object reference not set to an instance of an object.
+   at StackExchange.Redis.ServerEndPoint.get_LastException() in c:\code\StackExchange.Redis\StackExchange.Redis\StackExchange\Redis\ServerEndPoint.cs:line 103
+   at StackExchange.Redis.ExceptionFactory.PopulateInnerExceptions(ServerEndPoint[] serverSnapshot) in c:\code\StackExchange.Redis\StackExchange.Redis\StackExchange\Redis\ExceptionFactory.cs:line 158
+   at StackExchange.Redis.ExceptionFactory.NoConnectionAvailable(Boolean includeDetail, Boolean includePerformanceCounters, RedisCommand command, Message message, ServerEndPoint server, ServerEndPoint[] serverSnapshot) in c:\code\StackExchange.Redis\StackExchange.Redis\StackExchange\Redis\ExceptionFactory.cs:line 121
+   at StackExchange.Redis.ConnectionMultiplexer.ExecuteSyncImpl[T](Message message, ResultProcessor`1 processor, ServerEndPoint server) in c:\code\StackExchange.Redis\StackExchange.Redis\StackExchange\Redis\ConnectionMultiplexer.cs:line 2010
+   at StackExchange.Redis.RedisBase.ExecuteSync[T](Message message, ResultProcessor`1 processor, ServerEndPoint server) in c:\code\StackExchange.Redis\StackExchange.Redis\StackExchange\Redis\RedisBase.cs:line 81
+   at StackExchange.Redis.RedisDatabase.StringGet(RedisKey key, CommandFlags flags) in c:\code\StackExchange.Redis\StackExchange.Redis\StackExchange\Redis\RedisDatabase.cs:line 1647
+   at DotNet.ClientSamples.StackExchange.Redis.Benchmark.Benchmark.SimulateWorkload() in D:\GitHub\azure-redis-cache-samples\dotNet\ClientSamples\StackExchange.Redis\Benchmark\Benchmark.cs:line 57
+   at DotNet.ClientSamples.StackExchange.Redis.Benchmark.Benchmark.Test(String[] args) in D:\GitHub\azure-redis-cache-samples\dotNet\ClientSamples\StackExchange.Redis\Benchmark\Benchmark.cs:line 24
+   at DotNet.ClientSamples.StackExchange.Redis.Program.Main(String[] args) in D:\GitHub\azure-redis-cache-samples\dotNet\ClientSamples\StackExchange.Redis\Program.cs:line 8
