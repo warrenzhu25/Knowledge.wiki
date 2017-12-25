@@ -7,11 +7,11 @@ Please refer (https://redis.io/documentation)
 | Eviction policy || 1 hour|
 | Partition | | 1 hour |
 | Transaction | ||
-| Persistence | [notes](https://github.com/warrenzhu25/Knowledge/wiki/Redis-persistence-notes) ||
+| Persistence | [notes](https://github.com/warrenzhu25/Knowledge/wiki/Redis-persistence-notes) | 2 hours |
 | Memory optimization | ||
 | Publish/Subscribe | ||
-| Replication | [notes](https://github.com/warrenzhu25/Knowledge/wiki/Redis-replication-notes) ||
-| Cluster | [notes](https://github.com/warrenzhu25/Knowledge/wiki/Redis-cluster-notes) | || 
+| Replication | [notes](https://github.com/warrenzhu25/Knowledge/wiki/Redis-replication-notes) | 2 hours |
+| Cluster | [notes](https://github.com/warrenzhu25/Knowledge/wiki/Redis-cluster-notes) | 3 hours || 
 | High Availability | ||
 | Benchmark | ||
 | Internal | ||
