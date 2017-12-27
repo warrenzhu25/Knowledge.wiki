@@ -86,4 +86,8 @@ We can see from this the compiler combines two if conditions into one. So I add 
                 }
 ```
 
-The first two if conditions seems unnecessary, but I put it here in case there're some strange reasons I haven't thought of. Then I rerun the test, and luckily, I got the third condition is true. 
+The first two if conditions seems unnecessary, but I put it here in case there're some strange reasons I haven't thought of. Then I rerun the test, and luckily, I got the third condition is true. Then I changed the log, intuitively, nobody would set a value into null.
+
+```csharp
+Console.WriteLine("tmp2.LastException.Data is null and {0}", tmp2.LastException.Data);
+```
