@@ -25,7 +25,7 @@ I haven't done any special configuration in Lettuce. It's just common cluster cl
 
 Assumption: **LB** for load balancer, Node 0 is **master** and 1 is **slave** initially. 
 
-Azure redis cluster implementation: LB randomly chooses live node to forward request. Slave will forward reqeuest to its master. Other features are same as redis cluster. So I suppose no **MOVED** response in Azure's normal case?
+Azure redis cluster implementation: LB randomly chooses live node to forward request. Slave will forward request to its master. Other features are same as redis cluster. So I suppose no **MOVED** response in Azure's normal case?
 
 1. Lettuce client use LB as seed to do nodes discovery by calling CLUSTER NODES
 
