@@ -34,7 +34,7 @@ node0 - master,myself
 node1 - slave
 ```
 
-2. We must have one node containing the __myself__ flag, then this node's url will be replaced into LB's url since it contains myself. The nodes become:
+2. We must have one node containing the __myself__ flag, then this node's url will be replaced into LB's url since it contains __myself__. [Lettuce issue](https://github.com/lettuce-io/lettuce-core/issues/451) The nodes become:
 ```
 LB - master,myself
 node1 - slave
@@ -62,4 +62,5 @@ Node1's view:
    - Requests always sent to old master(node0) unless slots assignment being refreshed. It's similar case as Jedis.
    - When master start rebooting, we always failed to connect
    - After master is alive, we got MOVED response since slots are assigned to old slave. Then slot topology refreshment will be triggered if option is enabled in our code.
-   - The recover time is at least master reboot time 
+   - The recover time is at least master reboot time https://github.com/lettuce-io/lettuce-core/issues/451
+: https://github.com/lettuce-io/lettuce-core/issues/451
