@@ -48,7 +48,7 @@ Node1's view:
     node0 - master
     node1 - slave,myself
 ```
-4. Magic happens in the step. Lettuce select one view based on total live nodes. And before that, it shuffled the views and sorted the view by decreasing live nodes count. Both view has same live nodes count, leading us to 2 senarioes randomly.
+4. Magic happens in this step. Lettuce select one view based on total live nodes. And before that, it __shuffled__ the views and __sorted__ the view by decreasing live nodes count. Both view has same live nodes count, leading us to 2 senarioes randomly.
 
 5. Senario 1 - seconds recovery
    - LB's view is choosen. 
