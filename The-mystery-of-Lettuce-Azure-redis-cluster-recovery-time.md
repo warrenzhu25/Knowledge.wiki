@@ -62,5 +62,4 @@ Node1's view:
    - Requests always sent to old master(node0) unless slots assignment being refreshed. It's similar case as Jedis.
    - When master start rebooting, we always failed to connect
    - After master is alive, we got MOVED response since slots are assigned to old slave. Then slot topology refreshment will be triggered if option is enabled in our code.
-   - The recover time is at least master reboot time https://github.com/lettuce-io/lettuce-core/issues/451
-: https://github.com/lettuce-io/lettuce-core/issues/451
+   - The recover time is at least master reboot time
