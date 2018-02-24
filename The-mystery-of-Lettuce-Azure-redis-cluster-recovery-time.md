@@ -25,6 +25,8 @@ I haven't done any special configuration in Lettuce. It's just common cluster cl
 
 Based on https://docs.microsoft.com/en-us/azure/redis-cache/cache-how-to-premium-clustering, I did some testing
 
+#### One shard cluster with 2 nodes 
+
 ```bash
 # Run many times, same result, means that LB always forward reqeust to master
 # Is that possible only master send live heartbeat to LB? LB consider slave as dead
@@ -39,6 +41,22 @@ redis-cli -h azureRedisClusterName -p 13000 -a accessKey get foo
 # Master worked as expected
 redis-cli -h azureRedisClusterName -p 13000 -a accessKey get foo
 foo
+```
+
+#### 2 shards cluster with 4 nodes
+
+```bash
+# LB always sent traffic to master instead of slave
+redis-cli -h azureRedisClusterName -p 6379 -a accessKey cluster nodes 
+68193fde720fcaa7ab7333e1a6a44ea06c7cf06e 52.170.195.50:13000 master - 0 1519461247434 0 connected 0-8191
+4990514daa945b215f4ba8e576c463ef355dfdd9 52.170.195.50:13003 slave 0f471b3cf33c8e2512ff4088c864f92da436df9f 0 1519461248527 2 connected
+deaa49e9444e9fedf5813f8d791437ae3c73b36d 52.170.195.50:13001 slave 68193fde720fcaa7ab7333e1a6a44ea06c7cf06e 0 1519461249184 0 connected
+0f471b3cf33c8e2512ff4088c864f92da436df9f 52.170.195.50:13002 myself,master - 0 0 2 connected 8192-16383
+
+0f471b3cf33c8e2512ff4088c864f92da436df9f 52.170.195.50:13002 master - 0 1519461771704 2 connected 8192-16383
+68193fde720fcaa7ab7333e1a6a44ea06c7cf06e 52.170.195.50:13000 myself,master - 0 0 0 connected 0-8191
+deaa49e9444e9fedf5813f8d791437ae3c73b36d 52.170.195.50:13001 slave 68193fde720fcaa7ab7333e1a6a44ea06c7cf06e 0 1519461772799 0 connected
+4990514daa945b215f4ba8e576c463ef355dfdd9 52.170.195.50:13003 slave 0f471b3cf33c8e2512ff4088c864f92da436df9f 0 1519461772689 2 connected
 ```
 
 ### Conclusion
