@@ -21,6 +21,26 @@ I haven't done any special configuration in Lettuce. It's just common cluster cl
     }
 ```
 
+### Azure redis cluster implementation
+
+Based on https://docs.microsoft.com/en-us/azure/redis-cache/cache-how-to-premium-clustering, I did some testing
+
+```bash
+# Run many times, same result, means that LB always forward reqeust to master
+# Is that possible only master send live heartbeat to LB? LB consider slave as dead
+redis-cli -h azureRedisClusterName -p 6379 -a accessKey cluster nodes 
+b3f85327f9f2e5e204e66ea6a6bb826932b1e59a 52.224.177.83:13000 slave dcfd4b22ee42a3cc89714044e40c184542ebb60a 0 1519439608523 2 connected
+dcfd4b22ee42a3cc89714044e40c184542ebb60a 52.224.177.83:13001 myself,master - 0 0 2 connected 0-16383
+
+# Slave node always get MOVED error, means that no port forward to master
+redis-cli -h azureRedisClusterName -p 13000 -a accessKey get foo
+(error) MOVED 12182 52.224.177.83:13001
+
+# Master worked as expected
+redis-cli -h azureRedisClusterName -p 13000 -a accessKey get foo
+foo
+```
+
 ### Conclusion
 
 Assumption: **LB** for load balancer, Node 0 is **master** and 1 is **slave** initially. 
