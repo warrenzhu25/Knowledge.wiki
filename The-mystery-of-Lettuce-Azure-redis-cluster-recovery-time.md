@@ -39,7 +39,7 @@ redis-cli -h azureRedisClusterName -p 13000 -a accessKey get foo
 (error) MOVED 12182 52.224.177.83:13001
 
 # Master worked as expected
-redis-cli -h azureRedisClusterName -p 13000 -a accessKey get foo
+redis-cli -h azureRedisClusterName -p 13001 -a accessKey get foo
 foo
 ```
 
