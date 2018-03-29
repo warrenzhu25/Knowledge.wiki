@@ -1,4 +1,4 @@
-## Git commit and PR best practice
+Git commit and PR best practice
 
 ### One commit, one change
 
@@ -6,7 +6,18 @@
 
 ### Commit small and often
 
+When we just started one task, we completely have no idea how big this commit become. Here is steps I tried to make it small:
+
+1. Before making any code change, try to understand from high level such as which component or class could be affected.
+2. Divide big and complex task into small and focusing-one-thing tasks.
+3. Build task dependency diagram.
+4. Finish task without any dependency first. Then commit this small task.
+5. If when doing some tasks, we spot other new tasks should be done first. Then do that task first. Using staging to commit that task first.
+6. Every time commit, think twice whether commit could be split.  
+
 ### Commit complete and well tested code
+
+We might need to commit untested changes in our local repository or private branch for the purpose of keeping code backup or test could be done in local enviroment. But before publishing your commit, make sure it is tested.
 
 ### Write a great commit message
 
