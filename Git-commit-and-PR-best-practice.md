@@ -1,5 +1,3 @@
-Git commit and PR best practice
-
 ### One commit, one change
 
 > If a commit does more than one thing, it might be impossible to understand in the future why those lines in the system were changed
