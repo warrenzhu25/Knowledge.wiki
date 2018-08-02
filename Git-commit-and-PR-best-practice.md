@@ -1,4 +1,5 @@
 ### One commit, one change
+> An atomic commit should be able to be reverted or applied without side effects.
 
 > If a commit does more than one thing, it might be impossible to understand in the future why those lines in the system were changed
 
