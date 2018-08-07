@@ -9,3 +9,13 @@ Many people have used Zookeeper as coordination service. One day, when somebody 
 * **Availability** is defined as `every request received by a non-failing node in the system must result in a response`. That means `any` non-failing node should be able handle `any` request. So most so-called highly-available systems don't meet this definition.
 
 * **Partition Tolerance** basically means that `you’re communicating over an asynchronous network that may delay or drop messages`. The internet and all our data centers have this property, so you don’t really have any choice in this matter.
+
+## Consistency Guarantees
+It seems that we need more clear definition of different level of consistency Guarantees to help us communicate and evaluate distributed systems. Luckily, Doug Terry has defined this:  
+
+1. `Strong consistency` also `linearizability`.
+2. `Eventual consistency`
+3. `Consistent Prefix`
+4. `Bounded staleness`
+5. `Monotonic Read`
+6. `Read my write`
