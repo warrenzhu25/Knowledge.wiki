@@ -1,0 +1,3 @@
+# Is Zookeeper CP or AP
+
+Many people have used Zookeeper as coordination service. One day, when somebody asked whether Zookeeper is CP or AP system, I find the answer is surprising. My first reaction is that Zookeeper is not strong consistent since the read from the follow is not guaranteed to get the latest state. Then it must be AP due to that we usally take two out of three based on CAP theorem. But wait, it seems also not always available. When network partition happens, the client connected to minority couldn't perform writing. So the answer is more like that Zookeeper is neither CP nor AP. But we jump to conlusion, let's clarify what  CAP really means.
