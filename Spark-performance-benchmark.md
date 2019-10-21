@@ -9,7 +9,7 @@ Setup a performance benchmark on spark cluster to achieve:
 1. Running on windows.
 2. Highly depends on HDFS and Yarn. So we might need separate tests to identify performance gaps caused by spark, HDFS or Yarn. 
 
-# Open source choices
+# Open source benchmark tools
 
 ## [Spark-sql-perf](https://github.com/databricks/spark-sql-perf)
 
@@ -17,9 +17,9 @@ Developed for Spark SQL in Apache Spark 2.2+ by Databricks.
 
 | Benchmark Type | Description |
 | -- | -- |
-| DataSetPerformance | Compares RDD vs DataFrame and DataSet API. Run in local mode |
-| JoinPerformance | Compares joining different table sizes with different join types. Local mode |
-| AggregatePerformance | Compares aggregating different table sizes using different aggregation types |
+| DataSet | Compares RDD vs DataFrame and DataSet API. Run in local mode |
+| Join | Compares joining different table sizes with different join types. Local mode |
+| Aggregate | Compares aggregating different table sizes using different aggregation types. Local mode |
 | MLlib | |
 | TPC-DS | Run TPC-DS benchmark |
 
@@ -27,7 +27,7 @@ Developed for Spark SQL in Apache Spark 2.2+ by Databricks.
 
 1. Generate TPC-DS dataset. Spark-sql-perf uses a modified version of data generation tool [here](https://github.com/databricks/tpcds-kit). This version includes changes to generate TPC-DS data to stdout, so that this library can pipe them directly to Spark, without intermediate files. Since the generation is done by executor, this tool needs to be installed on all cluster executor nodes under the same path.
 2. Build dataset schema. Since dataset generated is in csv format. So we need to build schema manually.
-3. Load dataset in csv and schema.
+3. Load dataset in csv with schema.
 4. Save these dataset as Spark table in parquet format.
 5. (Optional) Analyze these tables if you rely on cost based optimizer
 6. Run benchmark. TPC-DS contains well-defined 99 sql queries.
