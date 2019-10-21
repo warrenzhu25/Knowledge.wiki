@@ -5,20 +5,41 @@ Setup a performance benchmark on spark cluster to achieve:
 2. Measure performance difference between our cluster on windows vs Linux.
 3. Enable A/B testing when do cluster level configuration change and version upgrade.
 
-## Characteristics of our cluster
+# Characteristics of our cluster
 1. Running on windows.
 2. Highly depends on HDFS and Yarn. So we might need separate tests to separate performance gaps caused by spark, HDFS or Yarn. 
 
-## Open source choices
+# Open source choices
 
-1. [Spark-sql-perf](https://github.com/databricks/spark-sql-perf)
+## [Spark-sql-perf](https://github.com/databricks/spark-sql-perf)
 
 Developed for Spark SQL in Apache Spark 2.2+ by Databricks. 
 
-|Benchmark Type | Description |
+| Benchmark Type | Description |
 | -- | -- |
 | DataSetPerformance | Compares RDD vs DataFrame and DataSet API. Run in local mode |
 | JoinPerformance | Compares joining different table sizes with different join types. Local mode |
 | AggregatePerformance | Compares aggregating different table sizes using different aggregation types |
 | MLlib | |
 | TPC-DS | Run TPC-DS benchmark |
+
+### Anatomy of TPC-DS benchmark
+
+1. Generate TPC-DS dataset. Spark-sql-perf uses a modified version of data generation tool [here](https://github.com/databricks/tpcds-kit). This version includes changes to generate TPC-DS data to stdout, so that this library can pipe them directly to Spark, without intermediate files. Since the generation is done by executor, this tool needs to be installed on all cluster executor nodes under the same path.
+2. Build dataset schema. Since dataset generated is in csv format. So we need to build schema manually.
+3. Load dataset in csv and schema.
+4. Save these dataset as Spark table in parquet format.
+5. (Optional) Analyze these tables if you rely on cost based optimizer
+6. Run benchmark. TPC-DS contains well-defined 99 sql queries.
+7. Collect statistics and test result. 
+
+### Known issues and possible solutions
+1. Modified TPC-DS generation tool doesn't have windows version.
+   a. Generate data in linux machine in csv, then upload in HDFS. But we still need to extract manual schema building part.
+   b. Genreate data in linux machine in csv, then run spark-sql-perf to save data in parquet, finally upload parquet in HDFS.
+2. Spark-sql-perf has no support of loading data from HDFS.
+   a. Change this part in Spark-sql-perf. Need deep understanding of whole codebase.
+   b. Write benchmark part by ourselves. Still lots of efforts.
+   c. Extract benchmark part into separate library. On this way now.
+3. Need isolated and separate environment to make comparison
+   a. If we would say our windows cluster is better or worse than Linux version, we should use same hardware and configuration to run benchmark tests without HDFS dependency. Even we have some results, it's still not solid enough, we might need to tune some configuration after understanding which queries have gaps.  
