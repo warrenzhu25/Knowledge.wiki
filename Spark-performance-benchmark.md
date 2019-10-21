@@ -65,3 +65,18 @@ HiBench is a big data benchmark suite that helps evaluate different big data fra
 | Web Search | PageRank, Nutch index |
 | Graph | NWeight |
 | Streaming | Identity, Repartiton, Stateful wordcount, Fix window |
+
+## [Spark-bench](https://github.com/CODAIT/spark-bench)
+
+Spark-Bench is a flexible system for benchmarking and simulating Spark jobs.
+
+Feature included:
+1. Traditional benchmarking 
+2. Stress test your cluster
+3. Simulate multiple users hitting a cluster at the same time
+4. Same benchmarks against two different clusters
+5. Same Algorithm, Different Spark Settings
+
+### TODO
+1. Figure out how data is generated.
+2. This could be used for testing when changing cluster configuration.
