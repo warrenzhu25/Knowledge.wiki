@@ -52,3 +52,16 @@ Developed for Spark SQL in Apache Spark 2.2+ by Databricks.
 4. Setup dedicated Windows and Linux Spark cluster to run benchmark, then get results.
 5. Analyze results to understand root cause of performance gaps, configuration tuning might be needed.
 6. Finalized benchmark results as a baseline. 
+
+## [HiBench](https://github.com/Intel-bigdata/HiBench)
+
+HiBench is a big data benchmark suite that helps evaluate different big data frameworks in terms of speed, throughput and system resource utilizations. It contains a set of Hadoop, Spark and streaming workloads, including Sort, WordCount, TeraSort, Sleep, SQL, PageRank, Nutch indexing, Bayes, Kmeans, NWeight and enhanced DFSIO, etc. It also contains several streaming workloads for Spark Streaming, Flink, Storm and Gearpump.
+
+| Benchmark Type | Description |
+| -- | -- |
+| Micro | Sort, WordCount, TeraSort, Sleep, enhanced DFSIO |
+| Machine Learning | Bayesian, Kmean, LR, ALS, GBT, Linearm LDA, PCA, RF, SVM, SVD |
+| SQL | Scan, Join, Aggregation |
+| Web Search | PageRank, Nutch index |
+| Graph | NWeight |
+| Streaming | Identity, Repartiton, Stateful wordcount, Fix window |
