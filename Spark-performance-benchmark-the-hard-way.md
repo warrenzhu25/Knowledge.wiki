@@ -36,10 +36,19 @@ Developed for Spark SQL in Apache Spark 2.2+ by Databricks.
 ### Known issues and possible solutions
 1. Modified TPC-DS generation tool doesn't have windows version.
    1. Generate data in linux machine in csv, then upload in HDFS. But we still need to extract manual schema building part.
-   2. Genreate data in linux machine in csv, then run spark-sql-perf to save data in parquet, finally upload parquet in HDFS.
+   2. Generate data in linux machine in csv, then run spark-sql-perf to convert into parquet, finally upload parquet in HDFS.
 2. Spark-sql-perf has no support of loading data from HDFS.
-   1. Change this part in Spark-sql-perf. Need deep understanding of whole codebase.
+   1. Change this part in Spark-sql-perf. Need deep understanding of whole code base.
    2. Write benchmark part by ourselves. Still lots of efforts.
    3. Extract benchmark part into separate library. On this way now.
 3. Need isolated and separate environment to make comparison
-   1. If we would say our windows cluster is better or worse than Linux version, we should use same hardware and configuration to run benchmark tests without HDFS dependency. Even we have some results, it's still not solid enough, we might need to tune some configuration after understanding which queries have gaps.  
+   1. If we would say our windows cluster is better or worse than Linux version, we should use same hardware and configuration to run benchmark tests with or without HDFS dependency. Even we have some results, it's still not solid enough, we might need to tune some configuration after understanding which queries have gaps.
+
+### TODO
+
+1. Figure out how to upload data into HDFS. (Parquet format preferred)
+2. Extract Spark-sql-perf benchmark part into separate Spark application.
+3. Run benchmark part in MT cluster.
+4. Setup dedicated Windows and Linux Spark cluster to run benchmark, then get results.
+5. Analyze results to understand root cause of performance gaps, configuration tuning might be needed.
+6. Finalized benchmark results as a baseline. 
