@@ -51,7 +51,7 @@ Developed for Spark SQL in Apache Spark 2.2+ by Databricks.
 3. Run benchmark part in MT cluster.
 4. Setup dedicated Windows and Linux Spark cluster to run benchmark, then get results.
 5. Analyze results to understand root cause of performance gaps, configuration tuning might be needed.
-6. Finalized benchmark results as a baseline. 
+6. Finalize benchmark results as a baseline. 
 
 ## [HiBench](https://github.com/Intel-bigdata/HiBench)
 
