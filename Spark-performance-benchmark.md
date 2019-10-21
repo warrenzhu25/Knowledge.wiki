@@ -7,7 +7,7 @@ Setup a performance benchmark on spark cluster to achieve:
 
 # Characteristics of our cluster
 1. Running on windows.
-2. Highly depends on HDFS and Yarn. So we might need separate tests to separate performance gaps caused by spark, HDFS or Yarn. 
+2. Highly depends on HDFS and Yarn. So we might need separate tests to identify performance gaps caused by spark, HDFS or Yarn. 
 
 # Open source choices
 
