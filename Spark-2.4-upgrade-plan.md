@@ -52,7 +52,8 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 5. For revert, first check revert reason, if make sense, just drop the reverted commit.
 
 # TODO in 2.4 upgrade
-- [x] Verify whether build success after rebase.
+- [ ] Review each commit showed in rebase list.
+- [ ] Verify whether build success after rebase.
 - [ ] Review official migration guide. https://spark.apache.org/docs/latest/sql-migration-guide-upgrade.html#upgrading-from-spark-sql-23-to-24
 - [ ] Verify PySpark
 - [ ] Review spark configuration need to be changed
