@@ -44,10 +44,16 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 1. In the future upgrade, we only need to rebase MT-specific change.
 2. Clear understanding and documentation of difference between our branch and official branch.
 
-# Upgrade steps
+# Official new branch rebase steps
 1. `rebase -i v2.4.4`. Apply all our own commits on v2.4.4 branch one by one.
 2. For MT change, just merge conflicts and commit, then `rebase --continue`
 3. For official fixes, if it shows up in the rebase list, it means official fix has been updated. Usually, we can just skip this by `rebase --skip`.
 4. For official issue fixed by our own, check whether this is already fixed officially by 'log v2.4.4 --grep SPARK-xxxxx'. If not, should apply our commit.
 5. For revert, first check revert reason, if make sense, just drop the reverted commit.
 
+# TODO in 2.4 upgrade
+- [x] Verify whether build success after rebase.
+- [ ] Review official migration guide. https://spark.apache.org/docs/latest/sql-migration-guide-upgrade.html#upgrading-from-spark-sql-23-to-24
+- [ ] Verify PySpark
+- [ ] Review spark configuration need to be changed
+- [ ] Run integration test 
