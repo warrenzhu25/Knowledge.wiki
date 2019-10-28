@@ -1,0 +1,40 @@
+# Goal
+1. One time clean up old branch to smooth following upgrade process.
+2. Setup commit guidelines on new branch in the future.
+
+# Issues about old branch-2.3-mt
+
+1. One atomic change spread across several commits. 
+```
+72c0ddc090 - Build fixes. # The below three should be squashed together 
+1caff5c8df - Build fix.
+9a5c7b8903 - Build fix. 
+de4cbf1986 - add scala style config to more projects 
+ed908b4da2 - add scala style config file to all needed projects
+55096a6afb - add scala style config to tool
+7be6974829 - use absolute path to the scala style ocnfig file.
+```
+
+2. Unclear commit message
+```
+c15c1eec26 - change version # No idea about changed what into which version from which version
+dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain reverted commit message here 
+28f6d3f4bc - [Nao-Private] Remove the limitation that start port has to be greater than 1024 <U-FAREAST\tl> # Wrong author
+```
+
+3. Hard to identify MT internal changes and official spark issue fix
+4. Hard to identify our fix vs official fix on same spark issue. Caused many conflicts to be resovled
+4. Complex branch graph caused by merge
+```
+* f70fd5c28b - Merge remote-tracking branch 'github/branch-2.3' into artr/branch-2.3-mt (1 year, 5 months ago) <Artem Rudoy>
+* c8e499312f - Merge remote-tracking branch 'github/branch-2.3' into artr/branch-2.3-mt (1 year, 5 months ago) <Artem Rudoy>
+* 063177824f - Merge remote-tracking branch 'github/branch-2.3' into artr/branch-2.3-mt (1 year, 5 months ago) <Artem Rudoy>
+* 5a5968e985 - Merge remote-tracking branch 'github/branch-2.3' into artr/branch-2.3-mt (1 year, 5 months ago) <Artem Rudoy>
+* 696ca08ed1 - Merge remote-tracking branch 'github/branch-2.3' into artr/branch-2.3-mt (1 year, 5 months ago) <Artem Rudoy>
+```
+
+# Guidelines
+1. For changes only applied for MT, prefix with `[MT]`, better with subcategory prefix such as `[SQL]`. Subcategory should be matched with official repo.
+2. For official fixes to be patched in our repo, please cherry pick the original fix.
+3. For official spark issues haven't been fixed yet, please prefix with `[MT][SPARK-xxxxx]`. And suggest to send PR to official repo.
+4. For revert, if you revert an official fix or other's fix, please state why this need to be reverted. If you revert your unpushed change, consider using `rebase` to clean the commit history.   
