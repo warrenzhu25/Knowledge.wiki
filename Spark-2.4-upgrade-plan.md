@@ -37,4 +37,17 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 1. For changes only applied for MT, prefix with `[MT]`, better with subcategory prefix such as `[SQL]`. Subcategory should be matched with official repo.
 2. For official fixes to be patched in our repo, please cherry pick the original fix.
 3. For official spark issues haven't been fixed yet, please prefix with `[MT][SPARK-xxxxx]`. And suggest to send PR to official repo.
-4. For revert, if you revert an official fix or other's fix, please state why this need to be reverted. If you revert your unpushed change, consider using `rebase` to clean the commit history.   
+4. For revert, if you revert an official fix or other's fix, please state why this need to be reverted. If you revert your unpushed change, consider using `rebase` to clean the commit history.
+5. [Optional] Periodically review and rebase branch to clean up commit history. Track MT-specific change in one central place.
+
+# Benefits
+1. In the future upgrade, we only need to rebase MT-specific change.
+2. Clear understanding and documentation of difference between our branch and official branch.
+
+# Upgrade steps
+1. `rebase -i v2.4.4`. Apply all our own commits on v2.4.4 branch one by one.
+2. For MT change, just merge conflicts and commit, then `rebase --continue`
+3. For official fixes, if it shows up in the rebase list, it means official fix has been updated. Usually, we can just skip this by `rebase --skip`.
+4. For official issue fixed by our own, check whether this is already fixed officially by 'log v2.4.4 --grep SPARK-xxxxx'. If not, should apply our commit.
+5. For revert, first check revert reason, if make sense, just drop the reverted commit.
+
