@@ -105,7 +105,7 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 | 410fabbcc6 | [SPARK-17523] Support to generate build info file when building Spark in Windows | | 
 | 583305a047 | [FIX] make IP-based driver/executor's stderr/stdout file could be viewed in corpnet | | 
 | 93aade8248 | fix scalastye code error of MDMsink part | | 
-| a323ad7ab7 | exclude tomcat servlet-api-6.0.45.jar as it conflicts with javax. Disable kafka assembly since DLLs are treated incorrectly as zip files | | 
+| a323ad7ab7 | exclude tomcat servlet-api-6.0.45.jar as it conflicts with javax. Disable kafka assembly since DLLs are treated incorrectly as zip files | Verify whether conflict still exsits | 
 | d4af42c255 | Add SizeAware object support to Spark's SizeEstimator Merge 36523b8] commit from MT | | 
 | ac15ae3735 | Log time required to read remote block | | 
 | be5bb5d27f | Allow to run custom commands before/after starting executor. Used for profiling | | 
@@ -162,13 +162,13 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 | 64754d0214 | [SPARK-24216][SQL] Spark TypedAggregateExpression uses getSimpleName that is not safe in scala | | 
 | 28983cf4b5 | [SPARK-24589][CORE] Correctly identify tasks in output commit coordinator. | | 
 | 96797dfd89 | [SPARK-24588][SS] streaming join should require HashClusteredPartitioning from children | | 
-| 57c7cb2ebe | add scala style config to the new project kvstore | | 
+| 57c7cb2ebe | add scala style config to the new project kvstore | Skipped | 
 | 2d684a76ba | Merged PR 723656: Update Jackson for Spark 2.3 | | 
 | 78ed5214ff | [SPARK-6951][CORE] Speed up parsing of event logs during listing. | | 
 | 88bcf7ae80 | Merged PR 783003: [SPARK-25509][CORE] Windows doesn't support POSIX permissions | | 
 | 75ca7176d2 | Merged PR 824272: Fix the issue executors page loads forever. | | 
 | 1c50d2f8ed | Merged PR 819412: Refine Spark Metrics | | 
-| 240a884c90 | Merged PR 877491: Update VSTS feed | | 
+| 240a884c90 | Merged PR 877491: Update VSTS feed |  | 
 | 93ea661578 | Merged PR 886051: [SPARK-24677][CORE] Avoid NoSuchElementException from MedianHeap | | 
 | 3b44e33cda | PR 951774: SPARK-24948: SHS filters wrongly some applications due to permission check | | 
 | 1ece9197e7 | Merged PR 1129431: [SPARK-10879]Spark on Yarn support priority option | | 
