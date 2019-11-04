@@ -173,3 +173,54 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 | 3b44e33cda | PR 951774: SPARK-24948: SHS filters wrongly some applications due to permission check | | 
 | 1ece9197e7 | Merged PR 1129431: [SPARK-10879]Spark on Yarn support priority option | | 
 | 35bf34d2fb | Merged PR 1256319: Add allTasks api for spark | | 
+
+### Polished rebase list
+
+```
+* d21de7b4db - (HEAD -> v2.4.4-mt, mt/v2.4.4-mt) [MT][BUILD] Skip deploy phase of streaming since failed (6 minutes ago) <Warren Zhu>
+* 26f5afe91c - Preparing Spark MT 2.4.4-mt-SNAPSHOT (6 minutes ago) <Warren Zhu>
+* a84a17d6c1 - [MT][BUILD] Add MT private maven repository to publish jar (6 minutes ago) <Warren Zhu>
+* 624dcff657 - [MT][BUILD] Add mvn settings.xml reading repo password from env_var (6 minutes ago) <Warren Zhu>
+* e6f77c31ae - Merged PR 1256319: [MT] Add allTasks api for spark (6 minutes ago) <Yiran Peng>
+* 97a8389abd - Merged PR 1129431: [SPARK-10879][MT] Spark on Yarn support priority option (6 minutes ago) <Yiran Peng>
+* d400d29318 - [MT] Refine metrics to support mdm sink (6 minutes ago) <Rong Tang>
+* 30d0cceced - [SPARK-24588][SS] streaming join should require HashClusteredPartitioning from children (6 minutes ago) <Wenchen Fan>
+* acd8f8e266 - revert [SPARK-21743][SQL] top-most limit should not cause memory leak (6 minutes ago) <Wenchen Fan>
+* a6fe6ac683 - [SPARK-24259][SQL] ArrayWriter for Arrow produces wrong output (6 minutes ago) <Liang-Chi Hsieh>
+* f2416ca9b2 - [MT][CONFIG] Add spark.executor.bindAddress (6 minutes ago) <Lukas Majercak>
+* a45e95e751 - [MT][CONFIG] Add MDM account properties (6 minutes ago) <Anbang Hu>
+* a70f1fa452 - PR 529790: [MT][SUBMIT] Run run_spark_launcher.ps1 in current dir (6 minutes ago) <Lukas Majercak>
+* 7211b95000 - [MT][CONFIG] Add spark.override.yarn.maxAppAttempts (6 minutes ago) <hualiu>
+* 055483e313 - [MT][CONFIG] Enable rack resolver by default. (6 minutes ago) <hualiu>
+* aaf4748507 - [MT][CONFIG] Set spark.dynamicAllocation.maxExecutors default as 2000 (6 minutes ago) <hualiu>
+* d494405871 - [MT][CONFIG] Change executor idle time from 60s to 600s (6 minutes ago) <hualiu>
+* b29dc09d36 - [MT][YARN] Only ask RM for required number of containers (6 minutes ago) <hualiu>
+* bccd61c441 - [MT][YARN] Exclude KILLED_BY_RM from executor failures (6 minutes ago) <hualiu>
+* f9d7093ed2 - [MT][LOG] Add hadoop.log.dir to default log property (6 minutes ago) <Inigo>
+* bd1fd53dbb - [MT][BUILD] Add scripts to separate spark from YarnForAP (6 minutes ago) <Anbang Hu>
+* c592f10623 - [MT][LOG] Add debug logs about block locations (6 minutes ago) <hualiu>
+* 28519e51f9 - [MT][CONFIG] Disable rack resolver by default (6 minutes ago) <hualiu>
+* a18e65c17f - [MT] Add MT internal maven repository (6 minutes ago) <Anbang Hu>
+* 69bd70daab - [MT][NETWORK] Close inactive connection explicitly in TransportClientFactory (7 minutes ago) <hualiu>
+* ea8961282b - [MT] Support spark.executor.coresOverhead in spark-submit and YarnAllocator (10 minutes ago) <Lukas Majercak>
+* 1d4edf301c - [MT] Change max consecutive fetch failures of a stage from 4 -> 1000. (14 minutes ago) <Tao Zhang (tazhan)>
+* 5f9a8a170e - [MT][YARN] Add config spark.yarn.launchContainer.count.simultaneously (17 minutes ago) <hualiu>
+* 44ab638bc4 - [MT][LOG] Add log links that utilize NodeManager proxy (27 minutes ago) <Adelin Miloslavov>
+* 6a9443deda - [MT][CONFIG] Add spark.locality.useResolver to control RackResolver on/off (31 minutes ago) <Adelin Miloslavov>
+* a5b2b01520 - [MT][CONFIG] Allow pass JavaOption start with spark.hadoop (31 minutes ago) <Adelin Miloslavov>
+* 3f0d9393ac - [MT] Allow to run custom commands before/after starting executor (33 minutes ago) <gennadiit>
+* a10b04fb3c - [MT][LOG] Log time needed to read local and remote block (34 minutes ago) <gennadiit>
+* 047c50e93f - [MT][CORE] Add SizeAware support to Spark's SizeEstimator (35 minutes ago) <Adelin Miloslavov>
+* e12b5c8276 - [MT] Exclude tomcat servlet-api as it conflicts with javax (45 minutes ago) <hualiu>
+* d143f7ee8f - [MT][YARN] Make IP-based container output accessible in corpnet (45 minutes ago) <Yun Tang>
+* 3c847f38bf - [SPARK-17523][MT] Support to generate build info in Windows (47 minutes ago) <Yun Tang>
+* 59c9711d24 - [MT] Support WAL recover in windows When driver failedover (48 minutes ago) <Yun Tang>
+* aaf2765c8c - [MT] Allow customizable PythonWorkerFactory connection time. (48 minutes ago) <Fuzhou Chen>
+* 6be44dc0a0 - [MT] Enable MdmSink (49 minutes ago) <luechen>
+* f58db8e976 - [MT][UI] Make spark ui port could be smaller than 1024 (50 minutes ago) <Warren Zhu>
+* c5c6b3f3af - Revert "[SPARK-23785][LAUNCHER] LauncherBackend doesn't check state of connection before setting state" (10 days ago) <M rcelo Vanzin>
+* c90cd3125f - [SPARK-23599][SQL][BACKPORT-2.3] Use RandomUUIDGenerator in Uuid expression (10 days ago) <Liang-Chi Hsieh>
+* 2f95caab0c - [SPARK-23728][BRANCH-2.3] Fix ML tests with expected exceptions running streaming tests (10 days ago) <“attilapiros”>
+* e87c6f4291 - [SPARK-23020][CORE][BRANCH-2.3] Fix another race in the in-process launcher test. (11 days ago) <Marcelo Vanzin>
+* 8fdc6b7057 - [SPARK-23020] Ignore Flaky Test: SparkLauncherSuite.testInProcessLauncher in Spark 2.3 (11 days ago) <Sameer Agarwal>
+```
