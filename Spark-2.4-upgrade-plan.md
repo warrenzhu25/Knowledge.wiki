@@ -61,6 +61,11 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 
 # 2.3 to 2.4.4 merge list
 
+```
+git log branch-2.3-mt ^branch-2.3 | wc -l
+89
+```
+
 | Commit id | Commit message | Action |
 | ---- | ---- | ----- |
 | 2b07452cac | [SPARK-23301][SQL] data source column pruning should work for arbitrary expressions | | 
@@ -177,6 +182,8 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 ### Polished rebase list
 
 ```
+git lg v2.4.4-mt ^v2.4.4
+
 * d21de7b4db - (HEAD -> v2.4.4-mt, mt/v2.4.4-mt) [MT][BUILD] Skip deploy phase of streaming since failed (6 minutes ago) <Warren Zhu>
 * 26f5afe91c - Preparing Spark MT 2.4.4-mt-SNAPSHOT (6 minutes ago) <Warren Zhu>
 * a84a17d6c1 - [MT][BUILD] Add MT private maven repository to publish jar (6 minutes ago) <Warren Zhu>
