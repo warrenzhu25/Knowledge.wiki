@@ -114,7 +114,7 @@ dbc4847798 - revert d0f3ab40a829dbfc1d99258e84cb1a6eb0c4150b # Should contain re
 | 44e0bb0a07 | Add support to Spark for log links that utilize NodeManager proxy | | 
 | 25de305bcd | JobHistory only loads reduced histories: | | 
 | 513e1083aa | compute max number of executor failures | | 
-| 524d1a3699 | spark.yarn.launchContainer.count.simultaneously to cap # of executors to launch | | 
+| 524d1a3699 | spark.yarn.launchContainer.count.simultaneously to cap # of executors to launch | Rewrite and document this config | 
 | fdaa92a620 | increase max event file size to 1GB | | 
 | 90f5a7feb6 | Add scala style config | | 
 | 4a4bc32295 | fix a bug; increase history file size to 64GB and time length to 3d | | 
