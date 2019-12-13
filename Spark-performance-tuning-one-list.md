@@ -18,7 +18,7 @@
 
 # Memory Management
 
-* Execution memory is used for computation (e.g., shuffles, joins, sorts, and agg).
+* Execution memory is used for computation (e.g., shuffles, joins, sorts, and aggregation).
 * Storage memory is used for caching and propagating internal data.
 * Jobs that do not use cache can use all space for execution, and avoid disk spills.
 * Applications that use caching reserve minimum storage space where the data cannot be evicted by execution requirements.
@@ -26,7 +26,6 @@
 * Set JVM flag -XX:+UseCompressedOops if you have less than 32 GB of RAM to make pointers be four bytes instead of eight.
 * Avoid using executors with too much memory as it would delay the JVM garbage collection process.
 * Avoid using a lot of very small executors to be able to still benefit from running multiple tasks in a single JVM.
- 
 
 # Partitioning and Parallelism
 
@@ -58,10 +57,23 @@
 * By default, Spark caches data in MEMORY_ONLY, so if there is not enough memory, Spark will just drop the old RDD partitions and recalculate them if they are needed. Instead, use MEMORY_AND_DISK storage level which drops the extra partitions into the disk and simply re-read them again if they needed.
 * Cache serialized objects instead of the raw ones (via MEMORY_ONLY_SER or MEMORY_AND_DISK_SER). Even though it slows down the caching process because of the serialization cost, it substantially reduces the time spent on garbage collection.
 
+# Streaming
+
+* Stability of a long running streaming job translates into two factors:
+  * **Have the batch processing time less than the batch interval**: or else input data will keep getting queued up in the WAL, making the recovery from checkpoint on a restart extremely slow. And if there’s a code change needed in this period, you will have to throw away the checkpoint data and recover this hole in data by some other way.
+  * **Handle failures**: catch all exceptions in receivers and output operations, retry sufficient number of times and if still failing, give up deterministically and page somebody (or move on, but still page somebody).
+
+* Enable `backpressure`. Then Spark Streaming controls the receiving rate based on the current batch scheduling delays and processing times so that the system receives only as fast as the system can process. Internally, this dynamically sets the maximum receiving rate of receivers. You should also set spark.streaming.receiver.maxRate and spark.streaming.kafka.maxRatePerPartition based on your real production processing speed.
+
+* Increase `spark.task.maxFailures`.
+
+* Increase `spark.yarn.maxAppAttempts=4` and set `spark.yarn.am.attemptFailuresValidityInterval=1h`
+
 # Other
  
 * OutofMemoryError due to operations: Increase parallelism so each task input is smaller. Since Spark reuses executor JVM for many tasks, increase parallelism to more than the number of cores.
 * Spark schedules tasks at best locality possible. If there is data waiting to be processed, Spark will wait for a local CPU to free up. If that takes too long, then Spark will move the data to a free CPU far away. You can configure how long spark waits for a CPU to free up if your tasks are long and you have poor locality.
 
 # Reference
-https://zerogravitylabs.ca/spark-performance-tuning-checklist/
+* https://zerogravitylabs.ca/spark-performance-tuning-checklist/
+* https://venkateshiyer.net/production-ready-spark-streaming-a8d85b7d66be
