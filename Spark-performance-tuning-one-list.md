@@ -14,7 +14,6 @@
 * You can measure GC frequency and time spent by adding -verbose:gc -XX:+PrintGCDetails and -XX:+PrintGCTimeStamps to Java options.
 * Too many or long lasting GCs implies that there isn’t enough memory left for the execution of GC. For efficient memory usage, you can clean up cached/persisted collections after they are no longer needed.
 * Advanced: adjust JVM Young (Eden, Survivor1, Survivor2) and Old Heap spaces.
- 
 
 # Memory Management
 
@@ -26,6 +25,7 @@
 * Set JVM flag -XX:+UseCompressedOops if you have less than 32 GB of RAM to make pointers be four bytes instead of eight.
 * Avoid using executors with too much memory as it would delay the JVM garbage collection process.
 * Avoid using a lot of very small executors to be able to still benefit from running multiple tasks in a single JVM.
+* Set larger spark.executor.memoryOverhead if you encounter container killed by killed by YARN for exceeding memory limits. This might also cause `MetadataFetchFailedException: Missing an output location for shuffle 0` or `FetchFailedException`
 
 # Partitioning and Parallelism
 
@@ -47,7 +47,6 @@
 * Avoid using GroupByKey() for associative reductive operations. Always use the ReduceByKey() instead. With the ReduceByKey, Spark combines output with common keys on each partition before shuffling the data.
 * To join two grouped datasets and keep them grouped, use cogroup() rather than the flatMap-join-groupBy pattern.
 * To repartition the data and have you records sorted in each partition, use repartitionAndSortWithinPartitions() instead of calling repartition and then sorting within each partition because it can push the sorting down into the shuffle machinery.
-*  
 
 # Caching and Persisting
 
