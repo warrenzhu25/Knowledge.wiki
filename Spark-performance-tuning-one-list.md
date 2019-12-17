@@ -1,10 +1,10 @@
 # Data Serialization
  
-* By default, Spark serializes by Java ObjectOutputStream framework, which works with any class that implements java.io.Serializable interface.
+* By default, Spark serializes by Java ObjectOutputStream framework, which works with any class that implements `java.io.Serializable` interface. 
 * Java internal Serializer is flexible but is often slow and produces large serialized objects.
 * Switch to Kyro Serializer with SparkConf, which is faster and is more compact.
 * You can register your own custom classes with Kyro. Kyro will still work without registering custom classes, but it will be wasteful.
-* You may need to increase spark.kyroserializer.buffer to hold the large objects you will serialize.
+* You may need to increase `spark.kyroserializer.buffer` to hold the large objects you will serialize.
  
 # Garbage Collection
 
@@ -22,14 +22,14 @@
 * Jobs that do not use cache can use all space for execution, and avoid disk spills.
 * Applications that use caching reserve minimum storage space where the data cannot be evicted by execution requirements.
 * Set spark.memory.fraction to determine what fraction of the JVM heap space is used for Spark execution/storage memory. The default is 60%.
-* Set JVM flag -XX:+UseCompressedOops if you have less than 32 GB of RAM to make pointers be four bytes instead of eight.
-* Avoid using executors with too much memory as it would delay the JVM garbage collection process.
+* Set JVM flag -XX:+UseCompressedOops if you have less than 32 GB of RAM to make pointers be four bytes instead of eight. Suggest to set this JVM flag and make executor memory smaller than 32GB.
+* Avoid giving executors with too much memory as it would delay the JVM garbage collection process.
 * Avoid using a lot of very small executors to be able to still benefit from running multiple tasks in a single JVM.
-* Set larger spark.executor.memoryOverhead if you encounter container killed by killed by YARN for exceeding memory limits. This might also cause `MetadataFetchFailedException: Missing an output location for shuffle 0` or `FetchFailedException`
+* Set larger `spark.executor.memoryOverhead` if you encounter container killed by killed by YARN for exceeding memory limits. This might also cause `MetadataFetchFailedException: Missing an output location for shuffle 0` or `FetchFailedException`. Suggested value is 20% of executor memory.
 
 # Partitioning and Parallelism
 
-* It is recommended to have 2-3 tasks per CPU core in your cluster.
+* Recommended to have 2-3 tasks per CPU core in your cluster if your task is not CPU-intensive.
 * Even though Spark attempts to infer a sensible number of partitions for your collections, sometimes you may need to tune the level of parallelism by optimizing the number of partitions.
 * RDDs produced by textFile or jsonFile are partitioned based on by the underlying MapReduce InputFormat that’s used. HDFS input RDDs are typically partitioned based on the number of HDFS blocks the data resides on.
 * RDDs that are derived from other collections simply inherit the number of partitions from the parent collection.
@@ -56,13 +56,23 @@
 * By default, Spark caches data in MEMORY_ONLY, so if there is not enough memory, Spark will just drop the old RDD partitions and recalculate them if they are needed. Instead, use MEMORY_AND_DISK storage level which drops the extra partitions into the disk and simply re-read them again if they needed.
 * Cache serialized objects instead of the raw ones (via MEMORY_ONLY_SER or MEMORY_AND_DISK_SER). Even though it slows down the caching process because of the serialization cost, it substantially reduces the time spent on garbage collection.
 
+# Network
+
+* Increase `spark.network.timeout` and `spark.executor.heartbeatInterval` together if suffering from bad network. The former should be at least 10 or 20 times of later.
+
+# Shuffle
+
+* Decrease `spark.reducer.maxReqsInFlight` if you have large number of hosts (over 1000) in your cluster and suffer from `FetchFailedException` during shuffle fetching. Suggested value is between 10 and 100
+* Increase `spark.shuffle.io.maxRetries` in the same scenario above. This retry logic helps stabilize large shuffles in the face of long GC pauses or transient network connectivity issues. Suggested value is between 5 and 10.
+* Increase `spark.shuffle.io.retryWait` in the same scenario above. This can mitigate issues caused by busy executor. Suggested value is between 10s and 1min. The side effect is the maximum delay caused by retrying is bigger, calculated as maxRetries * retryWait.
+
 # Streaming
 
 * Stability of a long running streaming job translates into two factors:
   * **Have the batch processing time less than the batch interval**: or else input data will keep getting queued up in the WAL, making the recovery from checkpoint on a restart extremely slow. And if there’s a code change needed in this period, you will have to throw away the checkpoint data and recover this hole in data by some other way.
   * **Handle failures**: catch all exceptions in receivers and output operations, retry sufficient number of times and if still failing, give up deterministically and page somebody (or move on, but still page somebody).
 
-* Enable `backpressure`. Then Spark Streaming controls the receiving rate based on the current batch scheduling delays and processing times so that the system receives only as fast as the system can process. Internally, this dynamically sets the maximum receiving rate of receivers. You should also set spark.streaming.receiver.maxRate and spark.streaming.kafka.maxRatePerPartition based on your real production processing speed.
+* Enable `backpressure`. Then Spark Streaming controls the receiving rate based on the current batch scheduling delays and processing times so that the system receives only as fast as the system can process. Internally, this dynamically sets the maximum receiving rate of receivers. You should also set `spark.streaming.receiver.maxRate` and `spark.streaming.kafka.maxRatePerPartition` based on your real production processing speed.
 
 * Increase `spark.task.maxFailures`.
 
