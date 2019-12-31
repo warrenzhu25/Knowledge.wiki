@@ -26,6 +26,8 @@
 * Avoid giving executors with too much memory as it would delay the JVM garbage collection process.
 * Avoid using a lot of very small executors to be able to still benefit from running multiple tasks in a single JVM.
 * Set larger `spark.executor.memoryOverhead` if you encounter container killed by killed by YARN for exceeding memory limits. This might also cause `MetadataFetchFailedException: Missing an output location for shuffle 0` or `FetchFailedException`. Suggested value is 20% of executor memory.
+* Most MT nodes has 128GB memory and 48 cores. 
+* Suggested spark.executor.extraJavaOptions is `-Xms18G -XX:+UseCompressedOops -XX:ParallelGCThreads=4 -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:MaxGCPauseMillis=2000 -XX:CompressedClassSpaceSize=100m -XX:GCTimeRatio=19 -XX:+PrintTenuringDistribution -XX:NativeMemoryTracking=summary`
 
 # Partitioning and Parallelism
 
@@ -66,6 +68,14 @@
 * Increase `spark.shuffle.io.maxRetries` in the same scenario above. This retry logic helps stabilize large shuffles in the face of long GC pauses or transient network connectivity issues. Suggested value is between 5 and 10.
 * Increase `spark.shuffle.io.retryWait` in the same scenario above. This can mitigate issues caused by busy executor. Suggested value is between 10s and 1min. The side effect is the maximum delay caused by retrying is bigger, calculated as maxRetries * retryWait.
 
+# Cost Based Optimization
+
+* Enable `spark.sql.cbo.enabled` and `spark.sql.cbo.joinReorder.enabled`. The former will collect table statistics and then choose best plan based on this. The later will reorder join order when you have multiple joins.
+* Make sure run `ANALYSIS table` before query
+
+# Adaptive execution
+
+
 # Streaming
 
 * Stability of a long running streaming job translates into two factors:
@@ -86,3 +96,4 @@
 # Reference
 * https://zerogravitylabs.ca/spark-performance-tuning-checklist/
 * https://venkateshiyer.net/production-ready-spark-streaming-a8d85b7d66be
+* https://databricks.com/session/experience-of-optimizing-spark-sql-when-migrating-from-mpp-database
