@@ -55,12 +55,9 @@ Simple GCs stop application threads, but complex GCs (CMS and G1) don't.
 
 ## Choosing GC:
 
-* When measuring response time or throughput, the choice between throughput and concurrent collectors is dependent on the
-* amount of CPU available for the background concurrent threads to run.
-* The throughput collector will frequently have a lower average response time than a concurrent collector, but the concurrent
-* collector will often have a lower 90th% or 99th% response time.
-* When the throughput collector performs excessive full GCs, a concurrent collector will often have lower average response
-* times.
+* When measuring response time or throughput, the choice between throughput and concurrent collectors is dependent on the amount of CPU available for the background concurrent threads to run.
+* The throughput collector will frequently have a lower average response time than a concurrent collector, but the concurrent collector will often have a lower 90th% or 99th% response time.
+* When the throughput collector performs excessive full GCs, a concurrent collector will often have lower average response times.
 
 * Do you have extra CPU for background GC threads (of CMS and G1)?
 * Do you care response time or throughput?
