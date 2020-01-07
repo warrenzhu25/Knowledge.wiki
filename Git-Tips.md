@@ -1,8 +1,25 @@
 
 ## Cheat Sheet
 
-### Create
+### Alias
 
+```
+[alias]
+	co = checkout
+	br = branch
+	st = status
+	rs = rebase --skip
+	ds = diff --staged
+	cm = commit -m
+	cp = cherry-pick
+	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	ri = rebase -i
+	ca = commit --amend
+	rc = rebase --continue
+	pf = push -f
+```
+
+### Create
 
 | Operation                                      | Command                    |
 |------------------------------------------------|----------------------------|
