@@ -9,10 +9,10 @@
 ### Dr Elephant. 
 
 Performance monitoring and tuning tool for Hadoop and Spark. It automatically gathers all the metrics, runs analysis on them, and presents them in a simple way for easy consumption. Cons are:
-   a. Fetch metrics from History server REST API, might cause history server down.
-   b. Open source version has limited heuristic compared with LinkedIn's internal version relies on it internal history server.
-   c. All official doc are based on Linux. Big migration effort into Windows.
-   d. Relies Play framework to do fronted. 
+1. Fetch metrics from History server REST API, might cause history server down.
+2. Open source version has limited heuristic compared with LinkedIn's internal version relies on it internal history server.
+3. All official doc are based on Linux. Big migration effort into Windows.
+4. Relies Play framework to do fronted. 
 
 ## Motivation
 
