@@ -1,0 +1,179 @@
+
+## How to submit spark cpu join
+
+```
+bin/spark-submit \
+    --master k8s://http://localhost:8080 \
+    --deploy-mode cluster \
+    --name cpu-join \
+    --class com.warren.GpuJoin \
+    --conf spark.executor.instances=1 \
+    --conf spark.driver.memory=4g \
+    --conf spark.kubernetes.container.image=warrenzhu/spark-kubernetes:gpu-join2 \
+    --conf spark.sql.shuffle.partitions=4 \
+    --conf spark.kubernetes.container.image.pullPolicy=Always \
+    local:///opt/spark/gpu-join.jar 10000000
+```
+## How to submit spark gpu join
+
+```
+bin/spark-submit \
+    --master k8s://http://localhost:8080 \
+    --deploy-mode cluster \
+    --name gpu-join \
+    --class com.warren.GpuJoin \
+    --conf spark.sql.extensions=ai.rapids.spark.Plugin \
+    --conf spark.plugins=ai.rapids.spark.RapidsSparkPlugin \
+    --conf spark.executor.instances=1 \
+    --conf spark.driver.memory=4g \
+    --conf spark.executor.memory=4g \
+    --conf spark.kubernetes.container.image=warrenzhu/spark-kubernetes:gpu-join2 \
+    --conf spark.kubernetes.container.image=warrenzhu/spark-kubernetes:gpu-join2 \
+    --conf spark.kubernetes.container.image.pullPolicy=Always \
+    --conf spark.task.resource.gpu.amount=1 \
+    --conf spark.executor.resource.gpu.vendor=nvidia.com \
+    --conf spark.driver.resource.gpu.vendor=nvidia.com \
+    --conf spark.executor.resource.gpu.amount=1 \
+    --conf spark.driver.resource.gpu.amount=1 \
+    --conf spark.executor.resource.gpu.discoveryScript=/opt/spark/examples/src/main/scripts/getGpusResources.sh \
+    --conf spark.driver.resource.gpu.discoveryScript=/opt/spark/examples/src/main/scripts/getGpusResources.sh \
+    --conf spark.sql.shuffle.partitions=4 \
+    local:///opt/spark/gpu-join.jar 10000000
+```
+
+```
+kubectl logs cpu-join-284113707dd5e3bb-driver | grep -i finish
+20/02/25 19:32:30 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 2086 ms on 10.40.0.6 (executor 1) (1/2)
+20/02/25 19:32:31 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 919 ms on 10.40.0.6 (executor 1) (2/2)
+20/02/25 19:32:32 INFO DAGScheduler: ShuffleMapStage 0 (collect at GpuJoin.scala:20) finished in 3.128 s
+20/02/25 19:32:32 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 993 ms on 10.40.0.6 (executor 1) (1/2)
+20/02/25 19:32:33 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 833 ms on 10.40.0.6 (executor 1) (2/2)
+20/02/25 19:32:33 INFO DAGScheduler: ShuffleMapStage 1 (collect at GpuJoin.scala:20) finished in 4.827 s
+20/02/25 19:32:37 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 4) in 3358 ms on 10.40.0.6 (executor 1) (1/4)
+20/02/25 19:32:39 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 5) in 2571 ms on 10.40.0.6 (executor 1) (2/4)
+20/02/25 19:32:41 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 6) in 2264 ms on 10.40.0.6 (executor 1) (3/4)
+20/02/25 19:32:43 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 7) in 2334 ms on 10.40.0.6 (executor 1) (4/4)
+20/02/25 19:32:43 INFO DAGScheduler: ResultStage 2 (collect at GpuJoin.scala:20) finished in 9.946 s
+20/02/25 19:32:43 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+20/02/25 19:32:43 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+20/02/25 19:32:43 INFO DAGScheduler: Job 0 finished: collect at GpuJoin.scala:20, took 14.960684 s
+```
+
+```
+kubectl logs gpu-join-16f9d3707dd3b308-driver | grep -i finish
+20/02/25 19:30:14 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 2331 ms on 10.40.0.6 (executor 1) (1/2)
+20/02/25 19:30:15 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 542 ms on 10.40.0.6 (executor 1) (2/2)
+20/02/25 19:30:15 INFO DAGScheduler: ShuffleMapStage 0 (mapPartitions at GpuShuffleExchangeExec.scala:146) finished in 9.369 s 
+20/02/25 19:30:15 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 524 ms on 10.40.0.6 (executor 1) (1/2)
+20/02/25 19:30:16 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 457 ms on 10.40.0.6 (executor 1) (2/2)
+20/02/25 19:30:16 INFO DAGScheduler: ShuffleMapStage 1 (mapPartitions at GpuShuffleExchangeExec.scala:146) finished in 10.233 s
+20/02/25 19:30:17 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 4) in 1141 ms on 10.40.0.6 (executor 1) (1/4)
+20/02/25 19:30:18 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 5) in 778 ms on 10.40.0.6 (executor 1) (2/4)
+20/02/25 19:30:18 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 6) in 722 ms on 10.40.0.6 (executor 1) (3/4)
+20/02/25 19:30:18 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 7) in 555 ms on 10.40.0.6 (executor 1) (4/4)
+20/02/25 19:30:18 INFO DAGScheduler: ResultStage 2 (collect at GpuJoin.scala:20) finished in 2.578 s
+20/02/25 19:30:18 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+20/02/25 19:30:18 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+20/02/25 19:30:18 INFO DAGScheduler: Job 0 finished: collect at GpuJoin.scala:20, took 12.993531 s
+```
+
+```
+== Parsed Logical Plan ==
+Join Inner, (a#12L = b#14L)
+:- Project [value#2L AS a#12L]
+:  +- SerializeFromObject [input[0, bigint, false] AS value#2L]
+:     +- ExternalRDD [obj#1L]
++- Project [value#8L AS b#14L]
+   +- SerializeFromObject [input[0, bigint, false] AS value#8L]
+      +- ExternalRDD [obj#7L]
+
+== Analyzed Logical Plan ==
+a: bigint, b: bigint
+Join Inner, (a#12L = b#14L)
+:- Project [value#2L AS a#12L]
+:  +- SerializeFromObject [input[0, bigint, false] AS value#2L]
+:     +- ExternalRDD [obj#1L]
++- Project [value#8L AS b#14L]
+   +- SerializeFromObject [input[0, bigint, false] AS value#8L]
+      +- ExternalRDD [obj#7L]
+
+== Optimized Logical Plan ==
+Join Inner, (a#12L = b#14L)
+:- Project [value#2L AS a#12L]
+:  +- SerializeFromObject [input[0, bigint, false] AS value#2L]
+:     +- ExternalRDD [obj#1L]
++- Project [value#8L AS b#14L]
+   +- SerializeFromObject [input[0, bigint, false] AS value#8L]
+      +- ExternalRDD [obj#7L]
+
+== Physical Plan ==
+*(5) SortMergeJoin [a#12L], [b#14L], Inner, false
+:- *(2) Sort [a#12L ASC NULLS FIRST], false, 0
+:  +- Exchange hashpartitioning(a#12L, 4), true, [id=#37]
+:     +- *(1) Project [value#2L AS a#12L]
+:        +- *(1) SerializeFromObject [input[0, bigint, false] AS value#2L]
+:           +- Scan[obj#1L]
++- *(4) Sort [b#14L ASC NULLS FIRST], false, 0
+   +- Exchange hashpartitioning(b#14L, 4), true, [id=#46]
+      +- *(3) Project [value#8L AS b#14L]
+         +- *(3) SerializeFromObject [input[0, bigint, false] AS value#8L]
+            +- Scan[obj#7L]
+```
+
+```
+== Parsed Logical Plan ==
+Join Inner, (a#12L = b#14L)
+:- Project [value#2L AS a#12L]
+:  +- SerializeFromObject [input[0, bigint, false] AS value#2L]
+:     +- ExternalRDD [obj#1L]
++- Project [value#8L AS b#14L]
+   +- SerializeFromObject [input[0, bigint, false] AS value#8L]
+      +- ExternalRDD [obj#7L]
+
+== Analyzed Logical Plan ==
+a: bigint, b: bigint
+Join Inner, (a#12L = b#14L)
+:- Project [value#2L AS a#12L]
+:  +- SerializeFromObject [input[0, bigint, false] AS value#2L]
+:     +- ExternalRDD [obj#1L]
++- Project [value#8L AS b#14L]
+   +- SerializeFromObject [input[0, bigint, false] AS value#8L]
+      +- ExternalRDD [obj#7L]
+
+== Optimized Logical Plan ==
+Join Inner, (a#12L = b#14L)
+:- Project [value#2L AS a#12L]
+:  +- SerializeFromObject [input[0, bigint, false] AS value#2L]
+:     +- ExternalRDD [obj#1L]
++- Project [value#8L AS b#14L]
+   +- SerializeFromObject [input[0, bigint, false] AS value#8L]
+      +- ExternalRDD [obj#7L]
+
+== Physical Plan ==
+*(3) GpuColumnarToRow false
++- !GpuShuffledHashJoin [a#12L], [b#14L], Inner, BuildRight
+   :- GpuCoalesceBatches TargetSize(1000000)
+   :  +- !GpuColumnarExchange gpuhashpartitioning(a#12L, 4), true, [id=#80]
+   :     +- !GpuProject [value#2L AS a#12L]
+   :        +- GpuRowToColumnar TargetSize(1000000)
+   :           +- *(1) SerializeFromObject [input[0, bigint, false] AS value#2L]
+   :              +- Scan[obj#1L]
+   +- GpuCoalesceBatches ai.rapids.spark.RequireSingleBatch$@61ad30f6
+      +- !GpuColumnarExchange gpuhashpartitioning(b#14L, 4), true, [id=#87]
+         +- !GpuProject [value#8L AS b#14L]
+            +- GpuRowToColumnar TargetSize(1000000)
+               +- *(2) SerializeFromObject [input[0, bigint, false] AS value#8L]
+                  +- Scan[obj#7L]
+```
+
+## Performance test code
+```
+    val max = if(arg.isEmpty) 100000000 else arg(0).toLong
+    val df = spark.sparkContext.makeRDD(1L to max).toDF
+    val df2 = spark.sparkContext.makeRDD(1L to max).toDF
+
+    val result = df.select( $"value" as "a").join(df2.select($"value" as "b"), $"a" === $"b")
+    result.explain(true)
+
+    result.collect()
+```
