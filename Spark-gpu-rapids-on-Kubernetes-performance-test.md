@@ -177,3 +177,39 @@ Join Inner, (a#12L = b#14L)
 
     result.collect()
 ```
+
+```
+20/03/14 21:28:04 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 24006 ms on 10.36.0.6 (executor
+ 1) (1/4)                                                                                                       
+20/03/14 21:28:12 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 23877 ms on 10.36.0.9 (executor
+ 3) (2/4)                                                                                                       
+20/03/14 21:28:13 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 24302 ms on 10.36.0.7 (executor
+ 2) (3/4)                                                                                                       
+20/03/14 21:28:13 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 24376 ms on 10.36.0.11 (executo
+r 4) (4/4)                                                                                                      
+20/03/14 21:28:13 INFO DAGScheduler: ShuffleMapStage 0 (mapPartitions at GpuShuffleExchangeExec.scala:146) finis
+hed in 39.920 s                                                                                                 
+20/03/14 21:28:24 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 4) in 20054 ms on 10.36.0.6 (executor
+ 1) (1/4)                                                                                                       
+20/03/14 21:28:32 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 5) in 20026 ms on 10.36.0.9 (executor
+ 3) (2/4)                                                                                                       
+20/03/14 21:28:33 INFO TaskSetManager: Finished task 3.0 in stage 1.0 (TID 7) in 20356 ms on 10.36.0.11 (executo
+r 4) (3/4)                                                                                                      
+20/03/14 21:28:34 INFO TaskSetManager: Finished task 2.0 in stage 1.0 (TID 6) in 20429 ms on 10.36.0.7 (executor
+ 2) (4/4)                                                                                                       
+20/03/14 21:28:34 INFO DAGScheduler: ShuffleMapStage 1 (mapPartitions at GpuShuffleExchangeExec.scala:146) finis
+hed in 60.196 s                                                                                                 
+20/03/14 21:39:33 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 9) in 659379 ms on 10.36.0.9 (executo
+r 3) (1/4)                                                                                                      
+20/03/14 21:40:41 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 8) in 727785 ms on 10.36.0.11 (execut
+or 4) (2/4)                                                                                                     
+20/03/14 21:40:42 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 10) in 728093 ms on 10.36.0.7 (execut
+or 2) (3/4)                                                                                                     
+20/03/14 21:41:18 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 11) in 764417 ms on 10.36.0.6 (execut
+or 1) (4/4)                                                                                                     
+20/03/14 21:41:18 INFO DAGScheduler: ResultStage 2 (foreach at GpuJoin.scala:20) finished in 764.438 s          
+20/03/14 21:41:18 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for thi
+s job                                                                                                           
+20/03/14 21:41:18 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished                  
+20/03/14 21:41:18 INFO DAGScheduler: Job 0 finished: foreach at GpuJoin.scala:20, took 824.924622 s             
+```
