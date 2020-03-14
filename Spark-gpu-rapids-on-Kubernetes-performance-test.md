@@ -213,3 +213,20 @@ s job
 20/03/14 21:41:18 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished                  
 20/03/14 21:41:18 INFO DAGScheduler: Job 0 finished: foreach at GpuJoin.scala:20, took 824.924622 s             
 ```
+
+```
+20/03/14 21:49:38 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 93332 ms on 10.36.0.6 (executor 1) (1/2)
+20/03/14 21:49:40 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 92641 ms on 10.36.0.7 (executor 2) (2/2)
+20/03/14 21:49:40 INFO DAGScheduler: ShuffleMapStage 1 (mapPartitions at GpuShuffleExchangeExec.scala:146) finished in 114.165 s
+20/03/14 21:49:41 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 101265 ms on 10.36.0.11 (executor 4) (1/2)
+20/03/14 21:49:41 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 101390 ms on 10.36.0.9 (executor 3) (2/2)
+20/03/14 21:49:41 INFO DAGScheduler: ShuffleMapStage 0 (mapPartitions at GpuShuffleExchangeExec.scala:146) finished in 115.424 s
+20/03/14 21:51:43 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 6) in 117791 ms on 10.36.0.6 (executor 1) (1/4)
+20/03/14 22:04:06 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 7) in 860901 ms on 10.36.0.7 (executor 2) (2/4)
+20/03/14 22:04:17 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 4) in 876266 ms on 10.36.0.9 (executor 3) (3/4)
+20/03/14 22:04:28 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 5) in 887410 ms on 10.36.0.11 (executor 4) (4/4)
+20/03/14 22:04:28 INFO DAGScheduler: ResultStage 2 (foreach at GpuJoin.scala:20) finished in 887.430 s
+20/03/14 22:04:28 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+20/03/14 22:04:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+20/03/14 22:04:28 INFO DAGScheduler: Job 0 finished: foreach at GpuJoin.scala:20, took 1002.913781 s
+```
