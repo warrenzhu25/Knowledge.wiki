@@ -381,3 +381,80 @@ s job
 20/03/15 03:49:49 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished                  
 20/03/15 03:49:49 INFO DAGScheduler: Job 0 finished: foreach at GpuJoin.scala:20, took 3057.345740 s
 ```
+
+```
+20/03/15 18:12:27 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1421 ms on 10.36.0.8 (executor 
+4) (1/1)                                                                                                        
+20/03/15 18:12:27 INFO DAGScheduler: ResultStage 0 (parquet at GpuTpcdsJoin.scala:14) finished in 1.564 s       
+20/03/15 18:12:27 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for thi
+s job                                                                                                           
+20/03/15 18:12:27 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished                  
+20/03/15 18:12:27 INFO DAGScheduler: Job 0 finished: parquet at GpuTpcdsJoin.scala:14, took 1.605348 s          
+20/03/15 18:12:29 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 961 ms on 10.36.0.9 (executor 3
+) (1/1)                                                                                                         
+20/03/15 18:12:29 INFO DAGScheduler: ResultStage 1 (parquet at GpuTpcdsJoin.scala:15) finished in 0.974 s       
+20/03/15 18:12:29 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for ths
+ job                                                                                                            
+20/03/15 18:12:29 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished                  
+20/03/15 18:12:29 INFO DAGScheduler: Job 1 finished: parquet at GpuTpcdsJoin.scala:15, took 0.979497 s          
+20/03/15 18:12:43 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 5) in 12294 ms on 10.36.0.7 (executor
+ 2) (1/10)                                                                                                      
+20/03/15 18:12:43 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 4) in 12434 ms on 10.36.0.9 (executor
+ 3) (2/10)                                                                                                      
+20/03/15 18:12:44 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 3) in 13022 ms on 10.36.0.8 (executor
+ 4) (3/10)                                                                                                      
+20/03/15 18:12:44 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 13302 ms on 10.36.0.6 (executor
+ 1) (4/10)                                                                                                      
+20/03/15 18:12:49 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 7) in 5713 ms on 10.36.0.9 (executor 
+3) (5/10)                                                                                                       
+20/03/15 18:12:49 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 8) in 5578 ms on 10.36.0.8 (executor 
+4) (6/10)                                                                                                       
+20/03/15 18:12:50 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 6) in 7185 ms on 10.36.0.7 (executor 
+2) (7/10)                                                                                                       
+20/03/15 18:12:53 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 11) in 3334 ms on 10.36.0.8 (executor
+ 4) (8/10)                                                                                                      
+20/03/15 18:12:54 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 9) in 10268 ms on 10.36.0.6 (executor
+ 1) (9/10)                                                                                                      
+20/03/15 18:12:57 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 10) in 8581 ms on 10.36.0.9 (executor
+ 3) (10/10)                                                                                                     
+20/03/15 18:12:57 INFO DAGScheduler: ShuffleMapStage 2 (foreach at GpuTpcdsJoin.scala:17) finished in 26.742 s  
+20/03/15 18:13:01 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 12) in 10922 ms on 10.36.0.7 (executo
+r 2) (1/12)                                                                                                     
+20/03/15 18:13:04 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 13) in 11007 ms on 10.36.0.8 (executo
+r 4) (2/12)                                                                                                     
+20/03/15 18:13:06 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 14) in 11402 ms on 10.36.0.6 (executo
+r 1) (3/12)                                                                                                     
+20/03/15 18:13:08 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 15) in 10735 ms on 10.36.0.9 (executo
+r 3) (4/12)                                                                                                     
+20/03/15 18:13:11 INFO TaskSetManager: Finished task 4.0 in stage 3.0 (TID 16) in 10093 ms on 10.36.0.7 (executo
+r 2) (5/12)                                                                                                     
+20/03/15 18:13:12 INFO TaskSetManager: Finished task 5.0 in stage 3.0 (TID 17) in 7961 ms on 10.36.0.8 (executor
+ 4) (6/12)                                                                                                      
+20/03/15 18:13:12 INFO TaskSetManager: Finished task 6.0 in stage 3.0 (TID 18) in 6584 ms on 10.36.0.6 (executor
+ 1) (7/12)                                                                                                      
+20/03/15 18:13:13 INFO TaskSetManager: Finished task 7.0 in stage 3.0 (TID 19) in 5230 ms on 10.36.0.9 (executor
+ 3) (8/12)                                                                                                      
+20/03/15 18:13:17 INFO TaskSetManager: Finished task 8.0 in stage 3.0 (TID 20) in 6223 ms on 10.36.0.7 (executor
+ 2) (9/12)                                                                                                      
+20/03/15 18:13:18 INFO TaskSetManager: Finished task 9.0 in stage 3.0 (TID 21) in 6211 ms on 10.36.0.8 (executor
+ 4) (10/12)                                                                                                     
+20/03/15 18:13:18 INFO TaskSetManager: Finished task 10.0 in stage 3.0 (TID 22) in 5660 ms on 10.36.0.6 (executo
+r 1) (11/12)                                                                                                    
+20/03/15 18:13:21 INFO TaskSetManager: Finished task 11.0 in stage 3.0 (TID 23) in 8114 ms on 10.36.0.9 (executo
+r 3) (12/12)                                                                                                    
+20/03/15 18:13:21 INFO DAGScheduler: ShuffleMapStage 3 (foreach at GpuTpcdsJoin.scala:17) finished in 50.805 s  
+20/03/15 18:40:22 INFO TaskSetManager: Finished task 1.0 in stage 4.0 (TID 25) in 1620898 ms on 10.36.0.9 (execu
+tor 3) (1/4)                                                                                                    
+20/03/15 18:40:23 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 24) in 1621203 ms on 10.36.0.6 (execu
+tor 1) (2/4)                                                                                                    
+20/03/15 18:41:09 INFO TaskSetManager: Finished task 2.0 in stage 4.0 (TID 26) in 1667640 ms on 10.36.0.8 (execu
+tor 4) (3/4)                                                                                                    
+20/03/15 18:42:27 INFO TaskSetManager: Finished task 3.0 in stage 4.0 (TID 27) in 1742049 ms on 10.36.0.7 (execu
+tor 2) (4/4)                                                                                                    
+20/03/15 18:42:27 INFO DAGScheduler: ResultStage 4 (foreach at GpuTpcdsJoin.scala:17) finished in 1745.778 s    
+20/03/15 18:42:27 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for thi
+s job                                                                                                           
+20/03/15 18:42:27 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished                  
+20/03/15 18:42:27 INFO DAGScheduler: Job 2 finished: foreach at GpuTpcdsJoin.scala:17, took 1796.620620 s       
+```
+
