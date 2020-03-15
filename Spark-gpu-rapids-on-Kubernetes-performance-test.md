@@ -42,6 +42,26 @@ bin/spark-submit \
 ```
 
 ```
+bin/spark-submit \
+    --master k8s://http://localhost:8080 \
+    --deploy-mode cluster \
+    --name cpu-tpcds-join \
+    --class com.warren.GpuTpcdsJoin \
+    --conf spark.executor.instances=4 \
+    --conf spark.executor.memory=4g \
+    --conf spark.driver.memory=8g \
+    --conf spark.kubernetes.memoryOverheadFactor=0.4 \
+    --conf spark.kubernetes.container.image=warrenzhu/spark-kubernetes:gpu-join-3 \
+    --conf spark.sql.shuffle.partitions=4 \
+    --conf spark.kubernetes.container.image.pullPolicy=Always \
+    --conf spark.kubernetes.driver.volumes.hostPath.data.mount.path=/data \
+    --conf spark.kubernetes.executor.volumes.hostPath.data.mount.path=/data \
+    --conf spark.kubernetes.driver.volumes.hostPath.data.options.path=/dlwsdata/storage/users/zhonzh/ \
+    --conf spark.kubernetes.executor.volumes.hostPath.data.options.path=/dlwsdata/storage/users/zhonzh/ \
+    local:///opt/spark/gpu-join.jar /data
+```
+
+```
 kubectl logs cpu-join-284113707dd5e3bb-driver | grep -i finish
 20/02/25 19:32:30 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 2086 ms on 10.40.0.6 (executor 1) (1/2)
 20/02/25 19:32:31 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 919 ms on 10.40.0.6 (executor 1) (2/2)
