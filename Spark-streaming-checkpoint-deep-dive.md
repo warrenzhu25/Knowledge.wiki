@@ -19,6 +19,11 @@ hdfs dfs -du -h hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoin
 ```
 
 ```
+hdfs dfs -count -h hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/
+503       47.3 K            503.8 G hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state
+```
+
+```
 hdfs dfs -ls -h hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/
 drwxrwxr-x   - zhonzh mtpsg          0 2020-06-24 15:50 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/0
 drwxrwxr-x   - zhonzh mtpsg          0 2020-06-24 15:50 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/1
@@ -33,6 +38,10 @@ drwxrwxr-x   - zhonzh mtpsg          0 2020-07-29 20:48 hdfs://MTPrime-CO4-0/pro
 ```
 
 ```
+hdfs dfs -ls -h hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/0/0/left-keyToNumValues
+Found 115 items
+-rw-rw-r--   3 zhonzh mtpsg   1020.0 K 2020-07-08 04:19 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/0/0/left-keyToNumValues/9934.snapshot
+...
 -rw-rw-r--   3 zhonzh mtpsg      1.0 M 2020-07-08 04:53 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/0/0/left-keyToNumValues/9945.snapshot
 -rw-rw-r--   3 zhonzh mtpsg     30.9 K 2020-07-08 04:55 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/0/0/left-keyToNumValues/9946.delta
 -rw-rw-r--   3 zhonzh mtpsg     34.9 K 2020-07-08 05:00 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state/0/0/left-keyToNumValues/9947.delta
@@ -52,5 +61,9 @@ drwxrwxr-x   - zhonzh mtpsg          0 2020-07-29 20:48 hdfs://MTPrime-CO4-0/pro
 ```
 
 $operatorId/$partitionId/$storeName/
+
+```
+snapshot and delta file * 4(left 2 + right 2) * partitions * operators
+```
 
 
