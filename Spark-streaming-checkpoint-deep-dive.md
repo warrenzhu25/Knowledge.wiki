@@ -66,4 +66,5 @@ $operatorId/$partitionId/$storeName/
 snapshot and delta file * 4(left 2 + right 2) * partitions * operators
 ```
 
-
+spark.sql.streaming.minBatchesToRetain 100
+spark.sql.streaming.stateStore.minDeltasForSnapshot 10
