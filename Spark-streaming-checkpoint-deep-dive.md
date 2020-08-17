@@ -68,3 +68,12 @@ snapshot and delta file * 4(left 2 + right 2) * partitions * operators
 
 spark.sql.streaming.minBatchesToRetain 100
 spark.sql.streaming.stateStore.minDeltasForSnapshot 10
+
+```
+$ hdfs dfs -count -h hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/*
+           1          100              4.0 K hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/commits
+           0            1                 45 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/metadata
+           1          101            246.3 K hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/offsets
+           2            1                523 hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/sources
+         503       47.3 K            503.8 G hdfs://MTPrime-CO4-0/projects/MT/Reco/MSNFeedbackClick/checkpoint/state
+```
