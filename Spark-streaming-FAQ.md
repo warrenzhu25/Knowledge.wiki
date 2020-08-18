@@ -49,3 +49,23 @@ at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:114
 at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
 at java.lang.Thread.run(Thread.java:745)
 ```
+
+2. When should I use Continuous Processing mode
+
+Use Continuous Processing mode only when all below conditions meet:
+* Want to keep end-to-end latency **strictly** below 100ms
+* At least once processing is acceptable, which means message could be processed multiple times
+* Could tolerate manually resubmit job when any task or executor failed since cp mode does not support task retry
+
+Our suggestions is not use cp mode unless you really need such low latency as cp mode is still **experimental**. More details please refer https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#continuous-processing
+
+3. When should I delete checkpoint file then restart
+* If you restart job several times, but every time 1st micro batch can't finish. There could be two causes: too many messages or checkpoint file corrupted. Deletion checkpoint files can solve both.
+* If you changed code or kafka topic partition number, you should delete. For more details, please refer https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#recovering-from-failures-with-checkpointing
+ 
+4. No offsets generated under checkpoint offsets folder in cp mode
+This is usually caused by total number of cores is smaller than total kafka partition number. Please increase total cores.
+
+5. How to handle ContinuousTaskRetryException in cp mode
+If you see this exception, it's not root cause of job failure. You should check other task failure reason.
+
