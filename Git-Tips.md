@@ -6,17 +6,31 @@
 ```
 [alias]
 	co = checkout
+	cob = checkout -b
 	br = branch
+	brd = branch -d
+	brD = branch -D
+	merged = branch --merged
 	st = status
-	rs = rebase --skip
-	ds = diff --staged
+	aa = add -A .
 	cm = commit -m
 	cp = cherry-pick
+	ca = commit --amend
+	master = !git checkout master && git pull origin 
+	unstage = reset --soft HEAD^
+	ls = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate
+	ll = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat
 	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 	ri = rebase -i
-	ca = commit --amend
 	rc = rebase --continue
+	rs = rebase --skip
+	ds = diff --staged
+	dc = diff --cached
 	pf = push -f
+	cpc = cherry-pick --continue
+	cps = cherry-pick --skip
+	au = add -u
+	ce = commit --allow-empty -m \"Trigger Build\"
 ```
 
 ### Create
