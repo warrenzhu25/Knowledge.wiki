@@ -1,11 +1,15 @@
-# How to test workload before deployment
 
-As old proxy portal will be deprecated soon, Spark 3 only support Livy submission.
+# Spark 3 only support
 
 ## Java or Scala
 
-1. You might need to rebuild project based on below example pom as below. 
-   The reason is Spark 3 used Scala 2.12, Scala 2.11 and 2.12 are mostly source compatible, but not binary compatible. For breaking changes, please refer https://www.scala-lang.org/news/2.12.0/. Sample pom.xml as below:
+Customers might need to rebuild project as Spark 3 used Scala 2.12 while Spark 2.4 used Scala 2.11. Scala 2.11 and 2.12 are mostly source compatible, but not binary compatible. For breaking changes, please refer https://www.scala-lang.org/news/2.12.0/.
+Below changes are needed:
+> 1. Change Scala version for all Scala dependencies
+> 2. Change Spark version for all spark dependencies
+> 3. Change all spark dependencies have `provided` scope except external dependencies such as `spark-sql-kafka-0-10`
+
+Sample pom.xml as below:
 
 ```
   <properties>
@@ -47,77 +51,56 @@ As old proxy portal will be deprecated soon, Spark 3 only support Livy submissio
 
 ```
 
-2. Add `spark.yarn.archive=hdfs://<subcluster>/projects/Spark/Runtime/spark-3.0-jars-1210.zip`. 
+## PySpark 
 
-Sample command as below
-```
-spark-submit.cmd 
---master yarn 
---deploy-mode cluster 
---class org.apache.spark.examples.SparkPi 
---conf "spark.yarn.archive=hdfs://MTPrime-CO4-0/projects/Spark/Runtime/spark-3.0-jars-1210.zip" hdfs://MTPrime-CO4-0/<HOMEDIR>/spark-examples_2.11-2.4.4.jar
-```
+No change needed if customers didn't use external Scala libraries.
 
-Livy reqeust body as below
-```
-{
-    "conf": {
-        "spark.yarn.archive": "hdfs://MTPrime-CO4-0/projects/Spark/Runtime/spark-3.0-jars-1210.zip"
-        },
-    "file": "hdfs://MTPrime-CO4-0/<HOMEDIR>/spark-examples_2.11-2.4.4.jar",
-    "className": "org.apache.spark.examples.SparkPi",
-    "proxyUser": "your alias"
-}
-```
+# Use Spark 3 as default but also support Spark 2.4
+
+Use config `spark.yarn.archive=spark-2.4.zip`.
+
+## Spark-submit
+
+Spark-submit 3 is not backward compatible due to some configs are moved from `__spark_conf__.properties` to `__spark_dist_cache__.properties`. Details please refer https://github.com/apache/spark/pull/23338
 
 ## PySpark
 
-1. Add `spark.yarn.archive=hdfs://<subcluster>/projects/Spark/Runtime/spark-3.0-jars-1210.zip`.
-2. Add `spark.yarn.pyspark.archives=hdfs://<subcluster>/projects/Spark/Runtime/pyspark-3.zip,hdfs://<subcluster>/projects/Spark/Runtime/py4j-0.10.9-src.zip`.
-
-Sample command as below
-```
-spark-submit.cmd 
---master yarn 
---deploy-mode cluster 
---conf "spark.yarn.archive=hdfs://MTPrime-CO4-0/projects/Spark/Runtime/spark-3.0-jars-1210.zip"
---conf "spark.yarn.pyspark.archives=hdfs://MTPrime-CO4-0/projects/Spark/Runtime/pyspark-3.zip,hdfs://MTPrime-CO4-0/projects/Spark/Runtime/py4j-0.10.9-src.zip"
-hdfs://MTPrime-CO4-0/<HOMEDIR>/pi.py
-```
-
-## DotNet for spark
-
-1. Add `spark.yarn.archive=hdfs://<subcluster>/projects/Spark/Runtime/spark-3.0-jars-1210.zip`. 
-2. Use `microsoft-spark-3.0.x-0.6.0.jar`
-
-Sample command as below
-```
-spark-submit 
---master yarn
---deploy-mode cluster
---files hdfs://MTPrime-CO4-0/<HOMEDIR>/Microsoft.Spark.Worker.exe,hdfs://MTPrime-CO4-0/<HOMEDIR>/Microsoft.Spark.CSharp.Examples.exe
---class org.apache.spark.deploy.DotnetRunner  
---conf "spark.yarn.archive=hdfs://MTPrime-CO4-0/projects/Spark/Runtime/spark-3.0-jars-1210.zip" 
-hdfs://MTPrime-CO4-0/projects/Spark/Runtime/microsoft-spark-3.0.x-0.6.0.jar Microsoft.Spark.CSharp.Examples.exe Sql.Batch.Basic hdfs://MTPrime-CO4-0/<HOMEDIR>/people.json
-```
-
-Livy request body as below:
+Spark-submit has no way to provide a remote pyspark archive. So if we pass spark.yarn.achive with 2.4, pyspark should also be matched. Please refer https://github.com/apache/spark/pull/30282
 
 ```
-{
-  "args" : [ "Microsoft.Spark.CSharp.Examples.exe", "Sql.Batch.Basic", "hdfs://MTPrime-CO4-0/<HOMEDIR>/people.json" ],
-  "files" : ["hdfs://MTPrime-CO4-0/<HOMEDIR>/Microsoft.Spark.Worker.exe" ,"hdfs://MTPrime-CO4-0/<HOMEDIR>/Microsoft.Spark.CSharp.Examples.exe"],
-  "className" : "org.apache.spark.deploy.dotnet.DotnetRunner",
-  "proxyUser" : "your alias",
-  "file" : "hdfs://MTPrime-CO4-0/projects/Spark/Runtime/microsoft-spark-3-0_2.12-1.0.0.jar",
-  "conf" : {
-    "spark.yarn.archive" : "hdfs://MTPrime-CO4-0/projects/Spark/Runtime/spark-3.0-jars-1210.zip"
+  private def findPySparkArchives(): Seq[String] = {
+    sys.env.get("PYSPARK_ARCHIVES_PATH")
+      .map(_.split(",").toSeq)
+      .getOrElse {
+        val pyLibPath = Seq(sys.env("SPARK_HOME"), "python", "lib").mkString(File.separator)
+        val pyArchivesFile = new File(pyLibPath, "pyspark.zip")
+        require(pyArchivesFile.exists(),
+          s"$pyArchivesFile not found; cannot run pyspark application in YARN mode.")
+        val py4jFile = new File(pyLibPath, PythonUtils.PY4J_ZIP_NAME)
+        require(py4jFile.exists(),
+          s"$py4jFile not found; cannot run pyspark application in YARN mode.")
+        Seq(pyArchivesFile.getAbsolutePath(), py4jFile.getAbsolutePath())
+      }
   }
-}
 ```
+
+## Jupyter Notebook
+We can assume most code inside Jupyter only relies on Spark public API. Spark 3 won't break them.
+
+## Livy
+1. Batch session can support both.
+2. Interactive session only support Spark 3. As this is mainly used by Jupyter Notebook, it's not an issue.
 
 ## External shuffle service
 Add `spark.shuffle.useOldFetchProtocol=true` if your spark app used external shuffle service
+
+## Effort estimation
+
+| Task | Time Estimation (Days) |
+|---|---|
+| Support 2.4 spark.yarn.archive in Spark-submit 3 | 2 |
+| Support pass pyspark archive in Spark-submit 3 | 3 |
+| Add tests for both spark 3 and 2.4 | 10 |
 
 ## FAQ
 
@@ -133,6 +116,4 @@ Add `spark.shuffle.useOldFetchProtocol=true` if your spark app used external shu
 1. Make sure all scala version are updated
 2. Make sure all spark dependencies are updated with correct scala version and spark version.
 3. Make sure all spark dependencies have `provided` scope except `spark-sql-kafka-0-10`
- 
-* Can I still use old version spark after release
-You can still use 2.4 by using `spark.yarn.archive=hdfs://<subcluster>/projects/Spark/Runtime/spark-2.4-jars-1210.zip`. But MT don't provide SLA guarantee for 2.4. Spark 2.3 is unsupported after release.
+***
