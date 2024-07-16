@@ -1,16 +1,20 @@
-# Serverless Remote Shuffle Service
+# Dataproc Serverless Remote Shuffle Service
+
+Author: [Warren Zhu](mailto:warrenzhu@google.com)  
+Last Date Modified: Jul 10, 2024  
+Self-link: [go/sparkinsight](http://goto.google.com/sparkinsight) 
 
 **Executive Summary**
 
-This proposal outlines a serverless Remote Shuffle Service (RSS) solution based on Apache Celeborn to address the limitations of current Spark Shuffle implementations and the challenges introduced by the Spark External Shuffle Service (ESS). The proposed serverless RSS design decouples storage and compute, enabling independent scaling and improved resource efficiency. By leveraging Apache Celeborn's mature features and flexible deployment options, this solution aims to enhance the stability, performance, and cost-effectiveness of Spark shuffle operations in serverless environments.
+This proposal outlines a serverless Remote Shuffle Service (RSS) solution based on Apache Celeborn to address the limitations of current Spark Shuffle implementations and the challenges introduced by the Spark External Shuffle Service (ESS). The proposed serverless RSS design decouples storage and compute, enabling independent scaling and improved resource efficiency. By leveraging Apache Celeborn's mature features and flexible deployment options, this solution aims to enhance the stability, performance, and cost-effectiveness of Spark shuffle operations in multiple environments.
 
 **Key Benefits**
 
-* **Improved Resource Efficiency:** The decoupling of storage and compute allows for independent scaling, optimizing resource utilization and reducing costs.  
+* **Improved Resource Efficiency:** The decoupling of storage and compute allows for independent scaling of RSS clusters and application clusters , optimizing resource utilization and reducing costs.  
 * **Enhanced Stability:** Celeborn's credit-based flow control, congestion management, and load balancing mechanisms improve the stability of shuffle operations, minimizing disruptions and failures.  
 * **Increased Performance:** Push shuffle, partition data aggregation, Spark AQE, columnar shuffle, and multi-tier storage in Celeborn contribute to faster shuffle operations and overall job performance.  
 * **Seamless Integration:** The proposed solution integrates smoothly with serverless Spark jobs and can be extended to support Dataproc GCE and GKE Spark jobs, streamlining adoption and minimizing disruptions.  
-* **Cost-Effectiveness:** By leveraging existing serverless infrastructure and autoscaling capabilities, the solution offers a cost-effective alternative to traditional shuffle service deployments.
+* **Reduced implementation effort:** By leveraging open source project Apache Celeborn, existing Dataproc serverless infrastructure and autoscaling capabilities, the solution offers a cost-effective alternative to traditional shuffle service deployments.
 
 **1\. Problems with Spark Shuffle**
 
@@ -31,31 +35,33 @@ To overcome these limitations and enhance resource efficiency, we propose a serv
 
 **Why Apache Celeborn?**
 
+**![][image1]**
+
 * **Apache Top-Level Project:** Mature and actively developed.  
 * **Flexible Deployment:** Supports standalone, YARN, and Kubernetes environments.  
 * **Wide Compatibility:** Integrates seamlessly with Flink, Spark, and MapReduce jobs.  
 * **Clean Codebase:** Aligns with Spark code principles for maintainability.  
 * **Improved Stability:**   
   * **Congestion control.** In order to avoid overwhelming the Worker memory due to large instantaneous jobs, Celeborn refers to the TCP congestion control mechanism, including slow start, congestion avoidance, and congestion control.  
-  * **Credit Based flow control**. Simply put, before I push data, I need to get a certain amount of credit from the Worker, which means that the Worker will reserve part of the memory for me. I only need to Can push the data that does not exceed the Credit in my hand. This mechanism can ensure precise control of memory, but its Tradeoff is to increase the control flow, which has a certain impact on performance.  
+  * **Credit Based flow control**. Application needs to request credit before pushing data to the worker. This mechanism can ensure precise control of memory, avoiding overwhelming worker processes.  
 * **Improved Performance:** Leverages push shuffle, partition data aggregation, Spark AQE, columnar shuffle, and multi-tier storage.
 
-**Proposed Serverless RSS Design**
+**Dataproc Serverless RSS Deployment mode**
 
-We will utilize a serverless standalone deployment mode, akin to a serverless Spark standalone cluster. This allows us to reuse existing serverless infrastructure and capitalize on current auto scaling capabilities.
+We will utilize a standalone deployment mode, akin to a serverless Spark standalone cluster. This allows us to reuse existing serverless infrastructure and capitalize on current auto scaling capabilities.
 
 **Key Features**
 
 * **P0 (Essential):**  
-  * User-managed creation and resizing of serverless RSS clusters.  
+  * CRD of serverless RSS clusters.  
   * Seamless integration with serverless Spark jobs.  
   * Comprehensive logging and metrics for monitoring and debugging.  
 * **P1 (Important):**  
-  * On-demand RSS cluster resizing.  
+  * On-demand RSS cluster scaling up.   
+  * Intelligent RSS cluster scaling down based on cluster workload. When cluster usage is low, the RSS worker with less shuffle than others will be selected for decommission (not accepting new shuffle write). After decommission and all applications with shuffle on that node are finished, it’ll be removed to save cost.  
 * **P2 (Future Enhancement):**  
-  * Automated RSS cluster autoscaling based on shuffle size, write speed, etc. This can help save customers manual effort of capacity planning and manual scaling.  
-  * Seamless integration with Dataproc GCE and GKE Spark jobs.  
-  * Quota management for each job to reduce the performance impact of noisy neighbors.
+  * Job Quota based RSS cluster scaling up. Every time a new job is submitted, a certain amount of shuffle quota will be requested. If not enough quota available in the RSS cluster, RSS cluster will scale up to meet all quota requirements. Job shuffle quota could be estimated by current spark job resource allocations(when dynamic allocation is disabled) or shuffle metrics such as size, read/write speed from historic runs.  
+  * Seamless integration with Dataproc GCE and GKE Spark jobs.
 
 **Alternative Solutions Considered**
 
