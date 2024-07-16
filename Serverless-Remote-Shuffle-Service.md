@@ -1,9 +1,5 @@
 # Dataproc Serverless Remote Shuffle Service
 
-Author: [Warren Zhu](mailto:warrenzhu@google.com)  
-Last Date Modified: Jul 10, 2024  
-Self-link: [go/sparkinsight](http://goto.google.com/sparkinsight) 
-
 **Executive Summary**
 
 This proposal outlines a serverless Remote Shuffle Service (RSS) solution based on Apache Celeborn to address the limitations of current Spark Shuffle implementations and the challenges introduced by the Spark External Shuffle Service (ESS). The proposed serverless RSS design decouples storage and compute, enabling independent scaling and improved resource efficiency. By leveraging Apache Celeborn's mature features and flexible deployment options, this solution aims to enhance the stability, performance, and cost-effectiveness of Spark shuffle operations in multiple environments.
