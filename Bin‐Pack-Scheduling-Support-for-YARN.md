@@ -29,16 +29,15 @@ Current Yarn Scheduler implementation is not optimized for scaling down support.
     * Group 3: Nodes with the most available resources (potentially underutilized)
 2. **Scheduling:**
     * The RM prioritizes scheduling containers on Group 2 nodes.
-    * If no Group 2 node has enough resources, the RM considers Group 1 (overloaded) and Group 3 (underutilized) in a pre-defined order (e.g., try Group 1 first).
+    * If no Group 2 node has enough resources, the RM considers Group 1 (overloaded) and Group 3 (underutilized) in a user-defined order (e.g., try Group 1 first for cost-optimized and Group 3 for performance-optimized).
 
 **Benefits:**
 
-* Ensures some containers are scheduled on overloaded and underutilized nodes for overall balance.
-* Reduces the risk of starving idle nodes completely.
+* Ensures containers are scheduled on normal nodes first for overall balance.
+* Allow user to config cost-optimized or performance-optimized
 
 **Challenges:**
 
-* Requires careful tuning of group boundaries to avoid neglecting overloaded or underutilized nodes.
 * Might lead to slightly less efficient packing compared to Approach 1.
 
 **Implementation Considerations:**
@@ -46,7 +45,3 @@ Current Yarn Scheduler implementation is not optimized for scaling down support.
 * Both approaches require modifications to the YARN scheduler code to incorporate resource awareness and container sorting.
 * Configuration options should be provided to enable/disable bin-pack scheduling and adjust parameters like group boundaries (Approach 2).
 * Existing YARN features like queueing and preemption (if enabled) can be integrated with bin-pack scheduling.
-
-**Conclusion**
-
-These approaches offer a way to improve resource utilization in YARN by leveraging bin-pack scheduling within the limitations of non-preemptive scheduling. Choosing the best approach depends on specific cluster characteristics and workload patterns. 
