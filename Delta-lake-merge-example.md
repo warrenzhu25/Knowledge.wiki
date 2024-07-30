@@ -1,3 +1,4 @@
+```
 import org.apache.spark.{SparkConf, SparkContext}
 import org.apache.spark.sql.{SparkSession, SQLContext}
 import io.delta.tables._
@@ -38,7 +39,6 @@ object Quickstart {
     val path = file.getCanonicalPath
 
     spark.sql("CREATE TABLE delta.`/tmp/delta-table` (id long, par int, value string) USING DELTA PARTITIONED BY (par) TBLPROPERTIES ('delta.enableDeletionVectors' = 'true')")
-//      .show(truncate = false)
 
     var data = spark.range(0, 50000000)
       .withColumn("par", expr("id % 4").cast(IntegerType))
@@ -49,14 +49,9 @@ object Quickstart {
 
     spark.sql("DESC DETAIL delta.`/tmp/delta-table`")
       .show(truncate = false)
-//    DeltaTable.createOrReplace(spark)
-//      .addColumn("id", "INT")
-//      .property("delta.enableDeletionVectors", "true")
-//      .location(path)
-//      .execute()
 
     // Upsert (merge) new data
-//    Thread.sleep(90000)
+
     println("Upsert new data")
     val newData = spark.range(0, 500)
       .withColumn("par", expr("id % 4").cast(IntegerType))
@@ -73,34 +68,6 @@ object Quickstart {
       .execute()
 
     println("Upsert done")
-//    deltaTable.toDF.filter("id === 0").show()
-
-//    // Update table data
-//    println("Overwrite the table")
-//    data = spark.range(5, 10)
-//    data.write.format("delta").mode("overwrite").save(path)
-//    deltaTable.toDF.show()
-//
-//    // Update every even value by adding 100 to it
-//    println("Update to the table (add 100 to every even value)")
-//    deltaTable.update(
-//      condition = expr("id % 2 == 0"),
-//      set = Map("id" -> expr("id + 100"))
-//    )
-//    deltaTable.toDF.show()
-//
-//    // Delete every even value
-//    deltaTable.delete(condition = expr("id % 2 == 0"))
-//    deltaTable.toDF.show()
-//
-//    // Read old version of the data using time travel
-//    print("Read old data using time travel")
-//    val df2 = spark.read.format("delta").option("versionAsOf", 0).load(path)
-//    df2.show()
-
-    // Cleanup
-//    FileUtils.deleteDirectory(file)
-//    spark.stop()
     Thread.sleep(1000000000)
   }
 }
